@@ -19,9 +19,24 @@
 <!-- HERO: pinned, three stages -->
 <section class="hero">
   <div class="hero-copy">
-    <div><h1>Deployments, without <span class="mark-line">self-maintenance</span> for <span class="nowrap">your <span class="sr">SaaS, app or agent.</span><span class="rotate" aria-hidden="true"><span class="on">SaaS.</span><span>App.</span><span>Agent.</span></span></span></h1>
-      <p class="intro muted">Terminum deploys and maintains your project 24/7, so you can focus on building more while costs under control.</p>
-      <div class="cta"><a class="btn primary" href="https://app.terminum.ai">Deploy<svg class="chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg></a><a class="btn secondary" href="#use-cases">Use Cases</a></div></div>
+    <div><h1>Deploy your <span class="sr">app, SaaS or agent.</span><span class="rotate" aria-hidden="true"><span class="on">app.</span><span>agent.</span><span>SaaS.</span></span><br>Our agent <span class="mark-line">keeps it running.</span></h1>
+      <p class="intro muted">Terminum hosts your app on Google Cloud, checks every deploy and scans for vulnerabilities. When something breaks, it proposes the fix and you approve it.</p>
+      <div class="cta"><a class="btn primary" href="https://app.terminum.ai">Deploy<svg class="chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg></a><a class="btn secondary" href="#use-cases">Use Cases</a></div>
+      <div class="hero-agent">
+        <h2 class="t20">Or deploy from your coding agent</h2>
+        <p class="muted">Run this in your terminal, sign in, then ask your agent to deploy your project.</p>
+        <div class="prompt">
+          <button type="button" class="agent-pick" aria-controls="hero-agent-list" aria-expanded="false"><img src="assets/agent-claude.svg" alt=""><span class="name">Start with Claude</span><svg class="chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></button>
+          <div class="agent-list" id="hero-agent-list">
+            <button type="button" data-agent="Claude" aria-pressed="true"><img src="assets/agent-claude.svg" alt="">Claude</button>
+            <button type="button" data-agent="Codex" aria-pressed="false"><img src="assets/agent-generic.svg" alt="">Codex</button>
+            <button type="button" data-agent="Gemini CLI" aria-pressed="false"><img src="assets/agent-generic.svg" alt="">Gemini CLI</button>
+          </div>
+          <code aria-live="polite">claude mcp add --scope user --transport http terminum https://app.terminum.ai/mcp</code>
+          <button type="button" class="copy" aria-label="Copy command"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6.660 5h10v1.660h-10zM3.330 1.660h10v1.660h-10zM5 6.660h1.660v10H5zM1.660 3.330h1.660v10H1.660zM6.660 16.660h10v1.660h-10zM16.660 6.660h1.660v10h-1.660zM13.330 3.330H15V5h-1.670zM3.330 13.330H5V15H3.330z"/></svg></button>
+        </div>
+      </div>
+    </div>
     <div class="startup"><p class="muted">Startup program participant</p><ul><li><img src="assets/logo-nvidia.svg" alt="NVIDIA" width="104" height="20"></li><li><img src="assets/logo-aws.svg" alt="AWS Activate" width="122" height="43"></li><li><img src="assets/logo-devin.svg" alt="Devin" width="74" height="18"></li><li><img src="assets/logo-google.svg" alt="Google for Startups Cloud Program" width="115" height="27"></li></ul></div>
   </div>
   <div class="hero-panel"><div class="panel-clip">

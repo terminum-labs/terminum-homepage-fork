@@ -88,24 +88,24 @@ const icoOk = $('.art .ok', deploy), icoBad = $('.art .bad', deploy), stone = $(
 const POS = { receipt: [320, 191], email: [284, -259], bill: [-318, 215], vulnerability: [-351, -175], seo: [-44, -309] };
 let G = {};
 function measure() {
-  const y = scrollY, W = panel.offsetWidth, H = panel.offsetHeight, d = desktop.matches;
+  const W = panel.offsetWidth, H = panel.offsetHeight, d = desktop.matches;
   const nav = $('.nav').offsetHeight, top = el => el.getBoundingClientRect().top + scrollY;
   root.style.setProperty('--hero-scroll', M.heroHold1 + M.heroMove1 + M.heroHold2 + M.heroMove2 + M.heroHold3);
   root.style.setProperty('--fill-scroll', M.statementScroll);
   root.style.setProperty('--how-scroll', M.accordionStep * 4);
   root.style.setProperty('--fade', M.flowFade + 'ms');
-  G = { d, W, H, start: d ? 0 : copy.offsetHeight + top(hero) - nav };
+  G = { d, W, H, start: copy.offsetHeight + top(hero) - nav };
   if (d) {
-    G.clip = innerWidth / 2 - 12; G.x = G.clip + (W - G.clip) / 2; G.y1 = G.y2 = H / 2;
-    G.s = Math.min(1, H / 880, (W - G.clip) / 720); G.sx = 1;
+    G.x = W * .75; G.y1 = G.y2 = H / 2;
+    G.s = Math.min(1, H / 880, W / 1440); G.sx = 1;
   } else {
     const text = pcopy.offsetTop + $('h2', pcopy).offsetHeight + punch.offsetHeight + 8, room = H - text;
-    G.clip = 0; G.x = W / 2; G.y1 = H / 2; G.y2 = text + room / 2;
+    G.x = W / 2; G.y1 = H / 2; G.y2 = text + room / 2;
     G.s = Math.min(mobile.matches ? .72 : .9, (W - 34) / 472, (room - 40) / 470); G.sx = mobile.matches ? .66 : 1;
   }
-  const pw = W - G.clip, k = d ? .5 : .42;
-  Object.assign(stone.style, { left: G.clip + pw * k + 'px', top: H * .457 + 'px', width: pw * (1 - k) + 'px', height: H * .543 + 'px' });
-  Object.assign(lime.style, { left: G.clip + pw * .87 + 'px', top: H * .87 + 'px', width: pw * .3 + 'px', height: H * .3 + 'px' });
+  const k = d ? .5 : .42;
+  Object.assign(stone.style, { left: W * k + 'px', top: H * .457 + 'px', width: W * (1 - k) + 'px', height: H * .543 + 'px' });
+  Object.assign(lime.style, { left: W * .87 + 'px', top: H * .87 + 'px', width: W * .3 + 'px', height: H * .3 + 'px' });
   // accordion: reserve the height of the tallest open item so nothing below jumps
   if (d) {
     const vh = innerHeight, tight = clamp((vh - 680) / 260);
@@ -122,10 +122,8 @@ function measure() {
 function renderHero(y) {
   const a0 = seg(y, M.heroHold1, M.heroMove1), b0 = seg(y, M.heroHold1 + M.heroMove1 + M.heroHold2, M.heroMove2);
   const a = ease(M.heroEase1, a0), op = (el, v) => el.style.opacity = clamp(v);
-  panel.style.setProperty('--clip-left', G.clip * (1 - a) + 'px');
   if (y > 2) finishIntro();
-  // card: same centre, new size
-  cluster.style.transform = `translate(${G.x}px,${lerp(G.y1, G.y2, a)}px) scale(${G.s})`;
+  cluster.style.transform = `translate(${lerp(G.W / 2, G.x, a)}px,${lerp(G.y1, G.y2, a)}px) scale(${G.s})`;
   deploy.style.width = lerp(472, 434, a) + 'px'; deploy.style.height = lerp(356, 470, a) + 'px';
   op(vSteps, 1 - a * 2.500); op(vSum, (a - .3) / .4);
   op(st[0], 1 - (a - .25) / .25); op(st[1], Math.min((a - .5) / .3, 1 - (b0 - .1) / .3)); op(st[2], (b0 - .3) / .3);
@@ -225,20 +223,37 @@ const MCP = 'https://app.terminum.ai/mcp', AGENTS = {
   Codex: `codex mcp add terminum --url ${MCP}`,
   'Gemini CLI': `gemini mcp add --scope user --transport http terminum ${MCP}`
 };
-const pickBtn = $('.agent-pick'), list = $('.agent-list'), code = $('.prompt code');
-const toggleList = o => { list.classList.toggle('open', o); pickBtn.setAttribute('aria-expanded', o); };
-pickBtn.addEventListener('click', e => { e.stopPropagation(); toggleList(!list.classList.contains('open')); });
-$$('button', list).forEach(b => b.addEventListener('click', () => { const n = b.dataset.agent; code.textContent = AGENTS[n]; $('.name', pickBtn).textContent = 'Start with ' + n; $('img', pickBtn).src = $('img', b).src; $$('button', list).forEach(x => x.setAttribute('aria-selected', x === b)); toggleList(false); pickBtn.focus(); }));
-document.addEventListener('click', () => toggleList(false)); document.addEventListener('keydown', e => { if (e.key === 'Escape') { toggleList(false); toggleMenu(false); } });
 const toast = $('.toast');
 window.copyText = async (t, msg = 'Copied to clipboard') => { try { await navigator.clipboard.writeText(t); toast.textContent = msg; } catch { toast.textContent = 'Copy is blocked here. Select the text to copy it.'; } toast.classList.add('in'); clearTimers(toast); later(toast, () => toast.classList.remove('in'), 1800); };
-$('.prompt .copy').addEventListener('click', () => copyText(code.textContent));
+$$('.prompt').forEach(prompt => {
+  const pickBtn = $('.agent-pick', prompt), list = $('.agent-list', prompt), code = $('code', prompt);
+  const options = $$('button', list), selected = list.getAttribute('role') === 'listbox' ? 'aria-selected' : 'aria-pressed';
+  const toggleList = open => { list.classList.toggle('open', open); pickBtn.setAttribute('aria-expanded', open); };
+  pickBtn.addEventListener('click', () => toggleList(!list.classList.contains('open')));
+  options.forEach(button => button.addEventListener('click', () => {
+    const name = button.dataset.agent;
+    code.textContent = AGENTS[name];
+    $('.name', pickBtn).textContent = 'Start with ' + name;
+    $('img', pickBtn).src = $('img', button).src;
+    options.forEach(option => option.setAttribute(selected, option === button));
+    toggleList(false);
+    pickBtn.focus();
+  }));
+  document.addEventListener('click', e => { if (!pickBtn.contains(e.target)) toggleList(false); });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || !list.classList.contains('open')) return;
+    toggleList(false);
+    if (prompt.contains(document.activeElement)) pickBtn.focus();
+  });
+  $('.copy', prompt).addEventListener('click', () => copyText(code.textContent));
+});
 $('.mail button').addEventListener('click', () => copyText('hello@terminum.ai', 'Email copied'));
 
 /* ---------- FAQ, menu, theme ---------- */
 const qas = $$('.qa'); qas.forEach(q => $('button', q).addEventListener('click', () => openOnly(qas, q.classList.contains('open') ? null : q)));
 const menu = $('.menu'), menuBtn = $('.menu-btn');
 function toggleMenu(o) { menu.classList.toggle('open', o); menuBtn.setAttribute('aria-expanded', o); document.body.style.overflow = o ? 'hidden' : ''; }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleMenu(false); });
 menuBtn.addEventListener('click', () => toggleMenu(!menu.classList.contains('open'))); $$('a', menu).forEach(a => a.addEventListener('click', () => toggleMenu(false)));
 const themeBtn = $('.theme'), setTheme = t => { root.dataset.theme = t; themeBtn.setAttribute('aria-checked', t === 'dark'); };
 themeBtn.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark')); setTheme('light');
@@ -293,7 +308,7 @@ function frame(t) {
 }
 introSteps.forEach((_, i) => setStep(i, i ? "wait" : "run"));
 const refresh = window.refreshMotion = () => { measure(); measure(); frame.dirty = true; };
-openOnly(accs, accs[0]); refresh(); once(panel, desktop.matches ? 0 : .45, playIntro); requestAnimationFrame(frame);
+openOnly(accs, accs[0]); refresh(); once(panel, .45, playIntro); requestAnimationFrame(frame);
 new ResizeObserver(refresh).observe(document.body); addEventListener('resize', refresh); document.fonts.ready.then(refresh);
-window.replayIntro = () => { scrollTo({ top: 0 }); setTimeout(playIntro, 50); };
+window.replayIntro = () => { scrollTo({ top: G.start }); setTimeout(playIntro, 50); };
 }
