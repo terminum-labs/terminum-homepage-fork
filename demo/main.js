@@ -23,7 +23,6 @@ const I = {
   ban: line('M14.67 8A6.67 6.67 0 1 1 1.33 8a6.67 6.67 0 0 1 13.34 0ZM3.29 3.29l9.42 9.42', '#DC2626'),
   globe: line('M14.67 8A6.67 6.67 0 1 1 1.33 8a6.67 6.67 0 0 1 13.34 0ZM8 1.33a9.8 9.8 0 0 0 0 13.34A9.8 9.8 0 0 0 8 1.33ZM1.33 8h13.34', '#111114'),
   clock: line('M14 5V4a1.33 1.33 0 0 0-1.33-1.33H3.33A1.33 1.33 0 0 0 2 4v9.33c0 .74.6 1.34 1.33 1.34h2.34M10.67 1.33V4M5.33 1.33V4M2 6.67h3.33M11.67 11.67l-1-.8V9.33M14.67 10.67a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z', '#111114'),
-  phone: line('M9.22 11.05a.67.67 0 0 0 .81-.2l.24-.32a1.33 1.33 0 0 1 1.06-.53h2c.74 0 1.34.6 1.34 1.33v2c0 .74-.6 1.34-1.34 1.34a12 12 0 0 1-12-12c0-.74.6-1.34 1.34-1.34h2C5.4 1.33 6 1.93 6 2.67v2c0 .42-.2.81-.53 1.06l-.32.24a.67.67 0 0 0-.19.82 9.33 9.33 0 0 0 4.26 4.26Z', '#111114'),
   gcp: '<img src="assets/google-cloud.png" width="18" height="18" alt="">',
   pg: '<img src="assets/postgres.svg" width="24" height="24" alt="">'
 };
@@ -41,7 +40,7 @@ const FLOWS = [
     body: `<div class="box g"><h4>${I.globe}sign.acme.com${pill('LIVE', 'g')}</h4>${kv('CUSTOM DOMAIN', 'HTTPS is on. Certificate renews on its own.')}</div>`
       + sec('Database', `<div class="list">${row('acme-sign-db', 'Postgres · backed up 4h ago', pill('HEALTHY', 'g'), I.pg)}</div>`)
       + sec('Deployments', `<div class="list">${row('Patch body-parser to 1.20.3', '#128 · a1f9c2e · 12m ago', pill('LIVE', 'g'))}${row('Add signer reminders', '#127 · 7be04d1 · yesterday', pill('PREVIOUS'))}${row('Switch PDF renderer', '#126 · c93aa52 · never went live', pill('FAILED', 'r'))}${row('New signing page', '#125 · 04f1e8b · 4d ago', pill('PREVIOUS'))}</div>`) },
-  { chips: [['< meter usage >'], ['< forecast bill >'], ['< within plan >']], meta: 'Dec 1 - Dec 31', foot: ['<Phone alert at 80%>', I.phone], status: ['No extra cost expected', 'g'],
+  { chips: [['< meter usage >'], ['< forecast bill >'], ['< within plan >']], meta: 'Dec 1 - Dec 31', status: ['No extra cost expected', 'g'],
     body: sec('Current plan', `<div class="list">${row('Pro', '$40 usage credit included', '<span class="price">$29.99 <em>/month</em></span>')}</div>`)
       + `<div class="box"><h4>On track for December${pill('UNDER BUDGET', 'g')}</h4><div class="cols">${kv('USED SO FAR', '$21.40')}${kv('FORECAST', '$31.60')}${kv('INCLUDED', '$40.00')}</div>
 <svg class="chart" viewBox="0 0 352 150" width="100%" role="img" aria-label="Usage of $21.40 today, forecast $31.60, under the $40 included"><path d="M0 23h352" stroke="#a6a6b0" stroke-dasharray="3 3"/><text x="0" y="39">$40 included</text><path d="M4 128.5 27 123 49 119 72 114 95 108 117 103 140 100 163 93 186 88 208 81 220 78 231 73V130H4Z" fill="#0000fd" fill-opacity=".09"/><path d="M0 130h352" stroke="#b8b8bc"/><path pathLength="1" d="M4 128.5 27 123 49 119 72 114 95 108 117 103 140 100 163 93 186 88 208 81 220 78 231 73" fill="none" stroke="#0000fd" stroke-width="1.5"/><g><path d="M231 73 344 45.500" stroke="#0000fd" stroke-width="1.500" stroke-dasharray="4 3"/><circle cx="231" cy="73" r="5" fill="#0000fd" stroke="#fff" stroke-width="2"/><circle cx="344" cy="45" r="4" fill="#fff" stroke="#0000fd" stroke-width="2"/><text class="k" x="240" y="88">$21.40</text><text class="k" x="352" y="66" text-anchor="end">$31.60</text></g><text x="0" y="147">Dec 1</text><text class="k" x="231" y="147" text-anchor="middle">Today</text><text x="352" y="147" text-anchor="end">Dec 31</text></svg></div>`
@@ -53,7 +52,7 @@ const FLOWS = [
 const flowHTML = (f, hidden = false) => `<div class="flow"${hidden ? ' hidden' : ''} aria-hidden="true"><span class="line l1"></span>
 ${f.chips.map(([t, ic], i) => `<div class="chip done" style="--chip-index:${i}">${t}<span class="ico"><span class="ok">${ic || I.tick('#16a34a')}</span></span></div>`).join('')}
 <div class="panel"><header><img src="assets/avatar.png" width="20" height="20" alt="">Terminum<em>${f.meta}</em></header><div class="thread"><div class="pstat ${f.status[1]}">${f.status[0]}</div>${f.body}</div></div>
-<span class="line l2"></span><div class="chip foot">${f.foot[0].replace("<", "&lt;")}${f.foot[1]}</div></div>`;
+${f.foot ? `<span class="line l2"></span><div class="chip foot">${f.foot[0].replace("<", "&lt;")}${f.foot[1]}</div>` : ''}</div>`;
 $$('[data-flow]').forEach(el => el.insertAdjacentHTML('beforeend', flowHTML(FLOWS[el.dataset.flow])));
 $('.how-visual .blue').insertAdjacentHTML('beforeend', FLOWS.map((f, i) => flowHTML(f, i !== 0)).join(''));
 
