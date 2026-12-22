@@ -223,7 +223,8 @@ tabs($('.term .tabs'), i => playTerm(Object.keys(TERM)[i]));
 const MCP = 'https://app.terminum.ai/mcp', AGENTS = {
   Claude: `claude mcp add --scope user --transport http terminum ${MCP}`,
   Codex: `codex mcp add terminum --url ${MCP}`,
-  'Gemini CLI': `gemini mcp add --scope user --transport http terminum ${MCP}`
+  Antigravity: `agy mcp add --type http terminum ${MCP}`,
+  Devin: `devin mcp add --scope user terminum ${MCP}`
 };
 const toast = $('.toast');
 window.copyText = async (t, msg = 'Copied to clipboard') => { try { await navigator.clipboard.writeText(t); toast.textContent = msg; } catch { toast.textContent = 'Copy is blocked here. Select the text to copy it.'; } toast.classList.add('in'); clearTimers(toast); later(toast, () => toast.classList.remove('in'), 1800); };
@@ -236,6 +237,7 @@ $$('.prompt').forEach(prompt => {
     const name = button.dataset.agent;
     code.textContent = AGENTS[name];
     $('.name', pickBtn).textContent = 'Start with ' + name;
+    pickBtn.dataset.agent = name;
     $('img', pickBtn).src = $('img', button).src;
     options.forEach(option => option.setAttribute(selected, option === button));
     toggleList(false);

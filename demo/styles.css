@@ -279,6 +279,7 @@ h2{font-size:var(--fs-h2)}
 .agent-pick{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;font:600 13px var(--heading);border-right:1px solid var(--border-strong);white-space:nowrap}
 .agent-pick .chev{margin-left:20px;transition:transform .25s}.agent-pick[aria-expanded=true] .chev{transform:rotate(180deg)}
 .agent-pick img,.agent-list img{width:20px;height:20px}
+.prompt [data-agent=Codex] img,.prompt [data-agent=Devin] img{filter:var(--logo-invert)}
 .prompt code{font:400 14px/18px var(--mono);padding:11px 12px;overflow-wrap:anywhere}
 .copy{display:flex;align-items:center;justify-content:center;gap:8px;min-width:49px;border-left:1px solid var(--border-strong);font:600 13px var(--heading)}
 .copy .t{display:none}
