@@ -29,7 +29,7 @@ themeBtn.addEventListener('click', () => {
 
 const toast = document.querySelector('.toast');
 let toastTimer;
-document.querySelector('.mail button').addEventListener('click', async () => {
+async function copyEmail() {
   try {
     await navigator.clipboard.writeText(document.querySelector('.mail b').textContent);
     toast.textContent = 'Email copied';
@@ -39,5 +39,6 @@ document.querySelector('.mail button').addEventListener('click', async () => {
   toast.classList.add('in');
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => toast.classList.remove('in'), 1800);
-});
+}
+document.querySelectorAll('.mail button, [data-copy-email]').forEach(button => button.addEventListener('click', copyEmail));
 }
