@@ -51,7 +51,7 @@ const FLOWS = [
       + sec('Blocked IP addresses', `<div class="list">${row('203.0.113.42', 'DDoS attempt · 2m ago', pill('BLOCKED', 'r'), I.ban)}${row('198.51.100.7', 'Dark IP region · 9m ago', pill('BLOCKED', 'r'), I.ban)}${row('192.0.2.118', 'Login brute force · 21m ago', pill('BLOCKED', 'r'), I.ban)}</div>`, '1,284 today') }
 ];
 const flowHTML = (f, hidden = false) => `<div class="flow"${hidden ? ' hidden' : ''} aria-hidden="true"><span class="line l1"></span>
-${f.chips.map(([t, ic]) => `<div class="chip done">${t}<span class="ico"><span class="ok">${ic || I.tick('#16a34a')}</span></span></div>`).join('')}
+${f.chips.map(([t, ic], i) => `<div class="chip done" style="--chip-index:${i}">${t}<span class="ico"><span class="ok">${ic || I.tick('#16a34a')}</span></span></div>`).join('')}
 <div class="panel"><header><img src="assets/avatar.png" width="20" height="20" alt="">Terminum<em>${f.meta}</em></header><div class="thread"><div class="pstat ${f.status[1]}">${f.status[0]}</div>${f.body}</div></div>
 <span class="line l2"></span><div class="chip foot">${f.foot[0].replace("<", "&lt;")}${f.foot[1]}</div></div>`;
 $$('[data-flow]').forEach(el => el.insertAdjacentHTML('beforeend', flowHTML(FLOWS[el.dataset.flow])));
@@ -72,6 +72,8 @@ function measure() {
   const W = panel.offsetWidth, H = panel.offsetHeight, d = desktop.matches;
   root.style.setProperty('--overview-reveal-duration', M.overviewRevealDuration + 'ms');
   root.style.setProperty('--overview-reveal-offset', M.overviewRevealOffset + 'px');
+  root.style.setProperty('--how-chip-fade', M.howChipFade + 'ms');
+  root.style.setProperty('--how-chip-stagger', M.howChipStagger + 'ms');
   const clip = d ? innerWidth / 2 - 12 : 0, pw = W - clip, k = d ? .5 : .42;
   const scale = d ? Math.min(1, H / 880, pw / 720)
     : Math.min(mobile.matches ? .72 : .9, (pw - 34) / 472, (H - 40) / 470);
@@ -116,6 +118,25 @@ function playIntro() {
 
 /* ---------- How it works ---------- */
 const accs = $$('.acc'), dFlows = $$('.how-visual .flow');
+let chipObserver;
+function revealChips(i) {
+  chipObserver?.disconnect();
+  $$('.how .chips-pending, .how .chips-enter').forEach(flow => flow.classList.remove('chips-pending', 'chips-enter'));
+  if (reduced.matches || !('IntersectionObserver' in window)) return;
+  const flows = [dFlows[i], $('.acc-visual .flow', accs[i])];
+  chipObserver = new IntersectionObserver((entries, observer) => {
+    if (observer !== chipObserver) return;
+    const visible = entries.find(entry => entry.isIntersecting);
+    if (!visible) return;
+    observer.disconnect();
+    flows.forEach(flow => flow.classList.remove('chips-pending'));
+    visible.target.parentElement.classList.add('chips-enter');
+  });
+  flows.forEach(flow => {
+    flow.classList.add('chips-pending');
+    chipObserver.observe($('.chip.done', flow));
+  });
+}
 function sizeFlows() {
   $$('.how .flow:not([hidden])').forEach(flow => {
     const blue = flow.parentElement;
@@ -129,8 +150,10 @@ accs.forEach((it, i) => $('.acc-head', it).addEventListener('click', () => {
   if (!isOpen) {
     dFlows.forEach((flow, j) => { flow.hidden = j !== i; });
     sizeFlows();
+    revealChips(i);
   }
 }));
+revealChips(0);
 
 /* ---------- Tabs ---------- */
 function moveThumb(t) { const b = $('[aria-selected=true]', t), th = $('.thumb', t); if (b && b.offsetWidth) { th.style.width = b.offsetWidth + 'px'; th.style.transform = `translateX(${b.offsetLeft}px)`; } }

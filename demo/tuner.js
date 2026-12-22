@@ -5,7 +5,7 @@ try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); for (const k in s
 const groups = {
   'Hero timing (ms)': [['introStep', 'Deployment step', 100, 1500, 20], ['introCompleteHold', 'All checks green', 0, 1000, 20], ['introMorph', 'Resize to Live', 100, 1500, 20], ['introFade', 'Fade card content', 100, 1000, 20]],
   'Acceleration': [['navEase', 'Nav link scroll']],
-  'Timing (ms)': [['wordHold', 'Headline word stays', 500, 6000, 100], ['wordMove', 'Headline word change', 100, 1500, 50], ['overviewRevealDuration', 'Section reveal', 100, 1000, 20], ['overviewRevealOffset', 'Section rise (px)', 0, 40, 1], ['navScroll', 'Nav link scroll', 300, 3000, 100]]
+  'Timing (ms)': [['wordHold', 'Headline word stays', 500, 6000, 100], ['wordMove', 'Headline word change', 100, 1500, 50], ['overviewRevealDuration', 'Section reveal', 100, 1000, 20], ['overviewRevealOffset', 'Section rise (px)', 0, 40, 1], ['howChipFade', 'How it works pill fade', 0, 500, 20], ['howChipStagger', 'How it works pill stagger', 0, 500, 20], ['navScroll', 'Nav link scroll', 300, 3000, 100]]
 };
 const btn = document.createElement('button'), box = document.createElement('aside');
 btn.className = 'tuner-btn'; btn.textContent = 'Tune motion'; btn.setAttribute('aria-expanded', 'false'); box.className = 'tuner'; box.hidden = true; box.setAttribute('aria-label', 'Motion settings');

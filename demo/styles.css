@@ -242,6 +242,11 @@ h2{font-size:var(--fs-h2)}
 .chip{display:flex;align-items:center;justify-content:space-between;width:186px;height:35px;padding:0 8px;margin-bottom:6px;background:#fff;border:1px solid #d8d8d8;border-radius:10px;font:400 13px/17px var(--mono)}
 .chip.foot{width:auto;gap:12px;margin:0}
 .chip .ico{width:14px;height:14px}
+@media(prefers-reduced-motion:no-preference){
+  .flow.chips-pending .chip.done{opacity:0}
+  .flow.chips-enter .chip.done{animation:how-chip-in var(--how-chip-fade) ease-out calc(var(--chip-index)*var(--how-chip-stagger)) backwards}
+  @keyframes how-chip-in{from{opacity:0}to{opacity:1}}
+}
 .panel{width:420px;background:#fff;border:1px solid #d8d8d8;border-radius:10px;margin-top:8px}
 .panel>header{display:flex;align-items:center;gap:10px;height:49px;padding:0 20px;border-bottom:1px solid #d8d8d8;font:600 15px/20px var(--text)}
 .panel>header em{margin-left:auto;font:400 12px/16px var(--mono);color:#5b5b66}

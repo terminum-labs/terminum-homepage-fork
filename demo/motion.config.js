@@ -12,6 +12,9 @@ window.MOTION_DEFAULTS = {
   overviewRevealDuration: 480,
   overviewRevealOffset: 12,
 
+  howChipFade: 200,
+  howChipStagger: 200,
+
   navScroll: 1200,          // smooth scroll from a nav link to its section. Short distances take less time
   navEase: 'easeInOutCubic'
 };
