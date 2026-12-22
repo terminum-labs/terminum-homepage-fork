@@ -6,7 +6,6 @@
 .tuner label{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:5px 0}.tuner output{font-family:"DM Mono",monospace;color:#ccfc02}
 .tuner input[type=range]{grid-column:1/-1;width:100%;height:24px;accent-color:#ccfc02;margin:0}
 .tuner select{background:#2c2c32;color:#efefef;border:1px solid #45454d;border-radius:6px;height:32px;padding:0 8px;font:500 13px Manrope,sans-serif}
-.tuner .live{position:sticky;top:-16px;margin:-16px -16px 0;padding:12px 16px;background:#232328;font:400 12px/1.5 "DM Mono",monospace;z-index:1}
 .tuner .bar{display:flex;gap:8px;margin-top:14px}.tuner .bar button{flex:1;height:40px;border-radius:8px;background:#2c2c32;font-weight:600}.tuner .bar button:first-child{background:#ccfc02;color:#111114}
 /* review only: keeps the footer links clear of the tuning button */
 .legal{margin-bottom:60px}

@@ -14,7 +14,6 @@ const EASE = window.EASE = {
   easeInOutQuint: t => t < .5 ? 16 * t ** 5 : 1 - (2 - 2 * t) ** 5 / 2,
   easeOutBack: t => 1 + 2.2 * (t - 1) ** 3 + 1.2 * (t - 1) ** 2
 };
-const ease = (name, t) => reduced.matches ? (t >= .5 ? 1 : 0) : EASE[name](t);
 
 /* ---------- icons ---------- */
 const ICO = '<span class="ico"><i class="spin"></i><svg class="ok" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="#16A34A"/><path d="M4.75 8.25 7 10.5l4.25-4.75" fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
@@ -80,32 +79,26 @@ function playFlow(f) {
 function openOnly(items, target) { items.forEach(it => { const o = it === target; it.classList.toggle('open', o); $('button', it).setAttribute('aria-expanded', o); }); }
 
 /* ---------- Hero ---------- */
-const hero = $('.hero'), copy = $('.hero-copy'), panel = $('.panel-clip'), pcopy = $('.panel-copy'), punch = $('.punch');
-const cluster = $('.cluster'), deploy = $('.deploy'), issues = $$('.issue'), introSteps = $$('.deploy .steps li');
-const st = ['.s1', '.s2', '.s3'].map(s => $(s, deploy)), vSteps = $('.view.steps-view', deploy), vSum = $('.view.summary', deploy);
-const icoOk = $('.art .ok', deploy), icoBad = $('.art .bad', deploy), stone = $('.deco.stone'), lime = $('.deco.lime');
-/* final centre of each blueprint card, measured from the centre of the deploy card, at scale 1 */
-const POS = { receipt: [320, 191], email: [284, -259], bill: [-318, 215], vulnerability: [-351, -175], seo: [-44, -309] };
+const panel = $('.panel-clip'), cluster = $('.cluster'), deploy = $('.deploy'), introSteps = $$('.deploy .steps li');
+const deployingTag = $('.s1', deploy), liveTag = $('.s2', deploy), stepsView = $('.steps-view', deploy), summary = $('.summary', deploy);
+const stone = $('.deco.stone'), lime = $('.deco.lime');
 let G = {};
 function measure() {
-  const y = scrollY, W = panel.offsetWidth, H = panel.offsetHeight, d = desktop.matches;
+  const W = panel.offsetWidth, H = panel.offsetHeight, d = desktop.matches;
   const nav = $('.nav').offsetHeight, top = el => el.getBoundingClientRect().top + scrollY;
-  root.style.setProperty('--hero-scroll', M.heroHold1 + M.heroMove1 + M.heroHold2 + M.heroMove2 + M.heroHold3);
   root.style.setProperty('--fill-scroll', M.statementScroll);
   root.style.setProperty('--how-scroll', M.accordionStep * 4);
   root.style.setProperty('--fade', M.flowFade + 'ms');
-  G = { d, W, H, start: d ? 0 : copy.offsetHeight + top(hero) - nav };
-  if (d) {
-    G.clip = innerWidth / 2 - 12; G.x = G.clip + (W - G.clip) / 2; G.y1 = G.y2 = H / 2;
-    G.s = Math.min(1, H / 880, (W - G.clip) / 720); G.sx = 1;
-  } else {
-    const text = pcopy.offsetTop + $('h2', pcopy).offsetHeight + punch.offsetHeight + 8, room = H - text;
-    G.clip = 0; G.x = W / 2; G.y1 = H / 2; G.y2 = text + room / 2;
-    G.s = Math.min(mobile.matches ? .72 : .9, (W - 34) / 472, (room - 40) / 470); G.sx = mobile.matches ? .66 : 1;
-  }
-  const pw = W - G.clip, k = d ? .5 : .42;
-  Object.assign(stone.style, { left: G.clip + pw * k + 'px', top: H * .457 + 'px', width: pw * (1 - k) + 'px', height: H * .543 + 'px' });
-  Object.assign(lime.style, { left: G.clip + pw * .87 + 'px', top: H * .87 + 'px', width: pw * .3 + 'px', height: H * .3 + 'px' });
+  G = { d };
+  const clip = d ? innerWidth / 2 - 12 : 0, pw = W - clip, k = d ? .5 : .42;
+  const scale = d ? Math.min(1, H / 880, pw / 720)
+    : Math.min(mobile.matches ? .72 : .9, (pw - 34) / 472, (H - 40) / 470);
+  panel.style.setProperty('--clip-left', clip + 'px');
+  panel.style.setProperty('--live-duration', M.introMorph + 'ms');
+  panel.style.setProperty('--live-fade', M.introFade + 'ms');
+  cluster.style.transform = `translate(${clip + pw / 2}px,${H / 2}px) scale(${scale})`;
+  Object.assign(stone.style, { left: clip + pw * k + 'px', top: H * .457 + 'px', width: pw * (1 - k) + 'px', height: H * .543 + 'px' });
+  Object.assign(lime.style, { left: clip + pw * .87 + 'px', top: H * .87 + 'px', width: pw * .3 + 'px', height: H * .3 + 'px' });
   // accordion: reserve the height of the tallest open item so nothing below jumps
   if (d) {
     const vh = innerHeight, tight = clamp((vh - 680) / 260);
@@ -119,36 +112,28 @@ function measure() {
   $$('.blue').forEach(b => { if (b.offsetHeight) b.style.setProperty('--s', Math.min(1, (b.offsetHeight - 24) / 990, b.offsetWidth * (mobile.matches ? .84 : .9) / 420)); });
   $$('.tabs').forEach(moveThumb);
 }
-function renderHero(y) {
-  const a0 = seg(y, M.heroHold1, M.heroMove1), b0 = seg(y, M.heroHold1 + M.heroMove1 + M.heroHold2, M.heroMove2);
-  const a = ease(M.heroEase1, a0), op = (el, v) => el.style.opacity = clamp(v);
-  panel.style.setProperty('--clip-left', G.clip * (1 - a) + 'px');
-  if (y > 2) finishIntro();
-  // card: same centre, new size
-  cluster.style.transform = `translate(${G.x}px,${lerp(G.y1, G.y2, a)}px) scale(${G.s})`;
-  deploy.style.width = lerp(472, 434, a) + 'px'; deploy.style.height = lerp(356, 470, a) + 'px';
-  op(vSteps, 1 - a * 2.500); op(vSum, (a - .3) / .4);
-  op(st[0], 1 - (a - .25) / .25); op(st[1], Math.min((a - .5) / .3, 1 - (b0 - .1) / .3)); op(st[2], (b0 - .3) / .3);
-  op(icoOk, 1 - (b0 - .1) / .3); op(icoBad, (b0 - .3) / .3);
-  stone.style.transform = `translate(${a * 105}%,${a * 30}%)`; lime.style.transform = `translate(${a * 60}%,${a * 110}%)`;
-  op(pcopy, G.d ? 1 : (a - .35) / .5); pcopy.style.visibility = a > .02 ? 'visible' : 'hidden';
-  op(punch, (b0 - .45) / .4);
-  issues.forEach((el, i) => {
-    const t = seg(b0, i * M.cardStagger, 1 - (issues.length - 1) * M.cardStagger), c = ease(M.heroEase2, t), [x, yy] = POS[el.dataset.card];
-    el.style.visibility = t > 0 ? 'visible' : 'hidden'; op(el, t * 5);
-    el.style.transform = `translate(-50%,-50%) translate(${x * G.sx * c}px,${yy * c}px) rotate(${(1 - c) * (x < 0 ? 14 : -14)}deg) scale(${lerp(.72, 1, c)})`;
-  });
-  window.dispatchEvent(new CustomEvent('heroscroll', { detail: { y, stage: b0 >= 1 ? 'Deployment failed' : b0 > 0 ? 'Moving to failed' : a0 >= 1 ? 'Deployment ready' : a0 > 0 ? 'Moving to ready' : 'Intro' } }));
-}
-/* steps complete one by one on load. The last one keeps spinning until the visitor scrolls. */
 function setStep(i, s) { const li = introSteps[i]; li.className = s; $('time', li).textContent = s === 'done' ? li.dataset.t : s === 'run' ? 'Running' : ''; }
-let introDone = false;
-function playIntro() {
-  clearTimers(introSteps); introDone = false; introSteps.forEach((_, i) => setStep(i, i ? 'wait' : 'run'));
-  const d = reduced.matches ? 0 : M.introStep;
-  for (let i = 0; i < 4; i++) later(introSteps, () => { setStep(i, 'done'); setStep(i + 1, 'run'); }, d * (i + 1.4));
+function showLive(live) {
+  deploy.classList.toggle('live', live);
+  [deployingTag, stepsView].forEach(el => el.setAttribute('aria-hidden', live));
+  [liveTag, summary].forEach(el => el.setAttribute('aria-hidden', !live));
 }
-function finishIntro() { if (introDone) return; introDone = true; clearTimers(introSteps); introSteps.forEach((_, i) => setStep(i, 'done')); }
+function finishIntro() {
+  clearTimers(introSteps);
+  introSteps.forEach((_, i) => setStep(i, 'done'));
+  showLive(true);
+}
+function playIntro() {
+  if (reduced.matches) { finishIntro(); return; }
+  clearTimers(introSteps);
+  showLive(false);
+  introSteps.forEach((_, i) => setStep(i, i ? 'wait' : 'run'));
+  introSteps.forEach((_, i) => later(introSteps, () => {
+    setStep(i, 'done');
+    if (i + 1 < introSteps.length) setStep(i + 1, 'run');
+    else later(introSteps, finishIntro, M.introCompleteHold);
+  }, M.introStep * (i + 1.4)));
+}
 
 /* ---------- Statement ---------- */
 const sTitle = $('.statement h2'), words = sTitle.textContent.trim().split(/\s+/);
@@ -307,12 +292,23 @@ let pos = null, last = 0;
 function frame(t) {
   const target = scrollY, dt = Math.min(64, t - last); last = t;
   if (pos === null || M.smoothing <= 0 || reduced.matches) pos = target; else { pos += (target - pos) * (1 - Math.exp(-dt / M.smoothing)); if (Math.abs(target - pos) < .3) pos = target; }
-  if (pos !== frame.p || frame.dirty) { frame.p = pos; frame.dirty = false; const h = pos - G.start; if (h < M.heroHold1 + M.heroMove1 + M.heroHold2 + M.heroMove2 + M.heroHold3 + G.H * 1.5 || !frame.past) { renderHero(h); frame.past = h > 9e3; } renderStatement(pos); renderHow(pos); }
+  if (pos !== frame.p || frame.dirty) { frame.p = pos; frame.dirty = false; renderStatement(pos); renderHow(pos); }
   requestAnimationFrame(frame);
 }
-introSteps.forEach((_, i) => setStep(i, i ? "wait" : "run"));
+if (reduced.matches) finishIntro();
+else {
+  showLive(false);
+  introSteps.forEach((_, i) => setStep(i, i ? 'wait' : 'run'));
+  const introObserver = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting || entry.intersectionRatio < .45) return;
+    introObserver.disconnect();
+    playIntro();
+  }, { threshold: .45 });
+  introObserver.observe(panel);
+}
+reduced.addEventListener('change', () => { if (reduced.matches) finishIntro(); });
 const refresh = window.refreshMotion = () => { measure(); measure(); frame.dirty = true; };
-openOnly(accs, accs[0]); refresh(); once(panel, desktop.matches ? 0 : .45, playIntro); requestAnimationFrame(frame);
+openOnly(accs, accs[0]); refresh(); requestAnimationFrame(frame);
 new ResizeObserver(refresh).observe(document.body); addEventListener('resize', refresh); document.fonts.ready.then(refresh);
 window.replayIntro = () => { scrollTo({ top: 0 }); setTimeout(playIntro, 50); };
 }
