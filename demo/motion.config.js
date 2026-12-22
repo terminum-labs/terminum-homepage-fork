@@ -1,8 +1,6 @@
 /* Every scroll distance, duration and easing on the page lives here.
    Distances are pixels of page scroll. Durations are milliseconds. */
 window.MOTION_DEFAULTS = {
-  smoothing: 90,            // time constant of the scroll follow. 0 = locked to the scrollbar
-
   introStep: 520,           // time between two deployment steps completing on load
   introCompleteHold: 440,   // show all five green checks before changing the card
   introMorph: 640,          // resize to the Live card
@@ -13,13 +11,6 @@ window.MOTION_DEFAULTS = {
 
   overviewRevealDuration: 480,
   overviewRevealOffset: 12,
-
-  accordionStep: 700,       // scroll per accordion item (desktop only)
-  accordionBuffer: 100,     // extra scroll past the edge of an item before it changes, in either direction
-  accordionDwell: 500,      // shortest time an item stays open while scrolling, so a fast flick does not flash through them
-  flowStep: 420,            // time each processing chip spins before its check
-  flowStagger: 90,          // delay between items fading in inside the panel
-  flowFade: 450,            // duration of one fade in
 
   navScroll: 1200,          // smooth scroll from a nav link to its section. Short distances take less time
   navEase: 'easeInOutCubic'

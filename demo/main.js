@@ -31,48 +31,35 @@ const I = {
 /* ---------- How it works: UI content for each accordion item ---------- */
 const pill = (t, c = '') => `<span class="pill ${c}">${t}</span>`;
 const row = (b, s, end = '', ico = '') => `<div class="lrow">${ico}<div><b>${b}</b><small>${s}</small></div>${end}</div>`;
-const sec = (t, body, em = '') => `<div class="sec" data-a><p>${t}${em && `<em>${em}</em>`}</p>${body}</div>`;
+const sec = (t, body, em = '') => `<div class="sec"><p>${t}${em && `<em>${em}</em>`}</p>${body}</div>`;
 const kv = (k, v) => `<div class="kv"><small>${k}</small>${v}</div>`;
 const FLOWS = [
   { chips: [['< run tests >'], ['< issue found >', I.tri], ['< Patching >']], meta: '#128 · a1f9c2e', foot: ['<Next check scheduled>', I.clock], status: ['Vulnerability patched', 'g'],
-    body: `<div class="box g" data-a><h4>acme-sign is safe again</h4>${kv('FOUND', 'body-parser 1.20.2 · high severity')}${kv('FIX', 'Upgraded to 1.20.3. All tests pass.')}${kv('IMPACT', 'Live with zero downtime. Rescan is clean.')}<div class="fbtns"><span>View the fix</span><span>Roll back</span></div></div>`
+    body: `<div class="box g"><h4>acme-sign is safe again</h4>${kv('FOUND', 'body-parser 1.20.2 · high severity')}${kv('FIX', 'Upgraded to 1.20.3. All tests pass.')}${kv('IMPACT', 'Live with zero downtime. Rescan is clean.')}<div class="fbtns"><span>View the fix</span><span>Roll back</span></div></div>`
       + sec('Security findings', `<div class="list">${row('body-parser 1.20.2 → 1.20.3', 'checks/package.json · high', pill('FIXED', 'g'))}</div>`) },
   { chips: [['< git push >'], ['< build image >'], ['< go live >']], meta: 'acme-sign', foot: ['<Next backup 2:00 AM>', I.clock], status: ['Live on your domain', 'g'],
-    body: `<div class="box g" data-a><h4>${I.globe}sign.acme.com${pill('LIVE', 'g')}</h4>${kv('CUSTOM DOMAIN', 'HTTPS is on. Certificate renews on its own.')}</div>`
+    body: `<div class="box g"><h4>${I.globe}sign.acme.com${pill('LIVE', 'g')}</h4>${kv('CUSTOM DOMAIN', 'HTTPS is on. Certificate renews on its own.')}</div>`
       + sec('Database', `<div class="list">${row('acme-sign-db', 'Postgres · backed up 4h ago', pill('HEALTHY', 'g'), I.pg)}</div>`)
       + sec('Deployments', `<div class="list">${row('Patch body-parser to 1.20.3', '#128 · a1f9c2e · 12m ago', pill('LIVE', 'g'))}${row('Add signer reminders', '#127 · 7be04d1 · yesterday', pill('PREVIOUS'))}${row('Switch PDF renderer', '#126 · c93aa52 · never went live', pill('FAILED', 'r'))}${row('New signing page', '#125 · 04f1e8b · 4d ago', pill('PREVIOUS'))}</div>`) },
   { chips: [['< meter usage >'], ['< forecast bill >'], ['< within plan >']], meta: 'Dec 1 - Dec 31', foot: ['<Phone alert at 80%>', I.phone], status: ['No extra cost expected', 'g'],
     body: sec('Current plan', `<div class="list">${row('Pro', '$40 usage credit included', '<span class="price">$29.99 <em>/month</em></span>')}</div>`)
-      + `<div class="box" data-a><h4>On track for December${pill('UNDER BUDGET', 'g')}</h4><div class="cols">${kv('USED SO FAR', '$21.40')}${kv('FORECAST', '$31.60')}${kv('INCLUDED', '$40.00')}</div>
-<svg class="chart" viewBox="0 0 352 150" width="100%" role="img" aria-label="Usage of $21.40 today, forecast $31.60, under the $40 included"><path d="M0 23h352" stroke="#a6a6b0" stroke-dasharray="3 3"/><text x="0" y="39">$40 included</text><path class="late" d="M4 128.5 27 123 49 119 72 114 95 108 117 103 140 100 163 93 186 88 208 81 220 78 231 73V130H4Z" fill="#0000fd" fill-opacity=".09"/><path d="M0 130h352" stroke="#b8b8bc"/><path class="draw" pathLength="1" d="M4 128.5 27 123 49 119 72 114 95 108 117 103 140 100 163 93 186 88 208 81 220 78 231 73" fill="none" stroke="#0000fd" stroke-width="1.5"/><g class="late"><path d="M231 73 344 45.500" stroke="#0000fd" stroke-width="1.500" stroke-dasharray="4 3"/><circle cx="231" cy="73" r="5" fill="#0000fd" stroke="#fff" stroke-width="2"/><circle cx="344" cy="45" r="4" fill="#fff" stroke="#0000fd" stroke-width="2"/><text class="k" x="240" y="88">$21.40</text><text class="k" x="352" y="66" text-anchor="end">$31.60</text></g><text x="0" y="147">Dec 1</text><text class="k" x="231" y="147" text-anchor="middle">Today</text><text x="352" y="147" text-anchor="end">Dec 31</text></svg></div>`
+      + `<div class="box"><h4>On track for December${pill('UNDER BUDGET', 'g')}</h4><div class="cols">${kv('USED SO FAR', '$21.40')}${kv('FORECAST', '$31.60')}${kv('INCLUDED', '$40.00')}</div>
+<svg class="chart" viewBox="0 0 352 150" width="100%" role="img" aria-label="Usage of $21.40 today, forecast $31.60, under the $40 included"><path d="M0 23h352" stroke="#a6a6b0" stroke-dasharray="3 3"/><text x="0" y="39">$40 included</text><path d="M4 128.5 27 123 49 119 72 114 95 108 117 103 140 100 163 93 186 88 208 81 220 78 231 73V130H4Z" fill="#0000fd" fill-opacity=".09"/><path d="M0 130h352" stroke="#b8b8bc"/><path pathLength="1" d="M4 128.5 27 123 49 119 72 114 95 108 117 103 140 100 163 93 186 88 208 81 220 78 231 73" fill="none" stroke="#0000fd" stroke-width="1.5"/><g><path d="M231 73 344 45.500" stroke="#0000fd" stroke-width="1.500" stroke-dasharray="4 3"/><circle cx="231" cy="73" r="5" fill="#0000fd" stroke="#fff" stroke-width="2"/><circle cx="344" cy="45" r="4" fill="#fff" stroke="#0000fd" stroke-width="2"/><text class="k" x="240" y="88">$21.40</text><text class="k" x="352" y="66" text-anchor="end">$31.60</text></g><text x="0" y="147">Dec 1</text><text class="k" x="231" y="147" text-anchor="middle">Today</text><text x="352" y="147" text-anchor="end">Dec 31</text></svg></div>`
       + sec('Cost controls', `<div class="list">${row('Daily agent cap', '$0.64 of $2.00 used today', pill('ON', 'g'))}${row('Extra usage', 'Optional. Only if you turn it on.', pill('OFF'))}</div>`) },
   { chips: [['< scan packages >'], ['< find secrets >'], ['< block bad IPs >', I.ban]], meta: 'Checked 5m ago', foot: ['<Built on Google Cloud>', I.gcp], status: ['All checks passed', 'b'],
-    body: `<div class="box b" data-a><h4>Security</h4><ul class="ticks">${['No passwords or keys found in your code', 'No vulnerable dependencies', 'Encryption is quantum-safe', 'Builds correctly', 'Service is running'].map(t => `<li>${I.tick('#0000fd')}${t}</li>`).join('')}</ul></div>`
+    body: `<div class="box b"><h4>Security</h4><ul class="ticks">${['No passwords or keys found in your code', 'No vulnerable dependencies', 'Encryption is quantum-safe', 'Builds correctly', 'Service is running'].map(t => `<li>${I.tick('#0000fd')}${t}</li>`).join('')}</ul></div>`
       + sec('Blocked IP addresses', `<div class="list">${row('203.0.113.42', 'DDoS attempt · 2m ago', pill('BLOCKED', 'r'), I.ban)}${row('198.51.100.7', 'Dark IP region · 9m ago', pill('BLOCKED', 'r'), I.ban)}${row('192.0.2.118', 'Login brute force · 21m ago', pill('BLOCKED', 'r'), I.ban)}</div>`, '1,284 today') }
 ];
-const flowHTML = f => `<div class="flow off" aria-hidden="true"><span class="line l1" data-a></span>
-${f.chips.map(([t, ic]) => `<div class="chip" data-a>${t}<span class="ico"><i class="spin"></i><span class="ok">${ic || I.tick('#16a34a')}</span></span></div>`).join('')}
-<div class="panel" data-a><header><img src="assets/avatar.png" width="20" height="20" alt="">Terminum<em>${f.meta}</em></header><div class="thread"><div class="pstat ${f.status[1]}" data-a>${f.status[0]}</div>${f.body}</div></div>
-<span class="line l2" data-a></span><div class="chip foot" data-a>${f.foot[0].replace("<", "&lt;")}${f.foot[1]}</div></div>`;
+const flowHTML = (f, hidden = false) => `<div class="flow"${hidden ? ' hidden' : ''} aria-hidden="true"><span class="line l1"></span>
+${f.chips.map(([t, ic]) => `<div class="chip done">${t}<span class="ico"><span class="ok">${ic || I.tick('#16a34a')}</span></span></div>`).join('')}
+<div class="panel"><header><img src="assets/avatar.png" width="20" height="20" alt="">Terminum<em>${f.meta}</em></header><div class="thread"><div class="pstat ${f.status[1]}">${f.status[0]}</div>${f.body}</div></div>
+<span class="line l2"></span><div class="chip foot">${f.foot[0].replace("<", "&lt;")}${f.foot[1]}</div></div>`;
 $$('[data-flow]').forEach(el => el.insertAdjacentHTML('beforeend', flowHTML(FLOWS[el.dataset.flow])));
-$('.how-visual .blue').insertAdjacentHTML('beforeend', FLOWS.map(flowHTML).join(''));
+$('.how-visual .blue').insertAdjacentHTML('beforeend', FLOWS.map((f, i) => flowHTML(f, i !== 0)).join(''));
 
 const timers = new WeakMap();
-function stopFlow(f) { clearTimers(f); f.classList.add('off'); f.classList.remove('play'); }
 function clearTimers(k) { (timers.get(k) || []).forEach(clearTimeout); timers.set(k, []); }
 function later(k, fn, ms) { const t = timers.get(k) || []; t.push(setTimeout(fn, ms)); timers.set(k, t); }
-/* line draws -> chips appear and process one by one -> panel -> its content, staggered -> footer chip */
-function playFlow(f) {
-  clearTimers(f); f.classList.remove('play', 'off');
-  const chips = $$('.chip:not(.foot)', f); chips.forEach(c => c.classList.remove('done')); void f.offsetWidth;
-  const step = reduced.matches ? 0 : M.flowStep, set = (el, d) => el.style.setProperty('--d', d + 'ms');
-  let t = 0; set($('.l1', f), t); t += 200;
-  chips.forEach((c, i) => { set(c, t + i * step); later(f, () => c.classList.add('done'), t + (i + 1) * step); });
-  t += chips.length * step; set($('.panel', f), t); t += 150;
-  $$('.thread [data-a]', f).forEach(el => { set(el, t); el.style.setProperty('--cd', t + 200 + 'ms'); t += M.flowStagger * 1.5; });
-  set($('.l2', f), t += 200); set($('.foot', f), t + 200);
-  f.classList.add('play');
-}
 
 /* ---------- Generic: single-open fold list (FAQ, accordion) ---------- */
 function openOnly(items, target) { items.forEach(it => { const o = it === target; it.classList.toggle('open', o); $('button', it).setAttribute('aria-expanded', o); }); }
@@ -81,15 +68,10 @@ function openOnly(items, target) { items.forEach(it => { const o = it === target
 const panel = $('.panel-clip'), cluster = $('.cluster'), deploy = $('.deploy'), introSteps = $$('.deploy .steps li');
 const deployingTag = $('.s1', deploy), liveTag = $('.s2', deploy), stepsView = $('.steps-view', deploy), summary = $('.summary', deploy);
 const stone = $('.deco.stone'), lime = $('.deco.lime');
-let G = {};
 function measure() {
   const W = panel.offsetWidth, H = panel.offsetHeight, d = desktop.matches;
-  const nav = $('.nav').offsetHeight, top = el => el.getBoundingClientRect().top + scrollY;
   root.style.setProperty('--overview-reveal-duration', M.overviewRevealDuration + 'ms');
   root.style.setProperty('--overview-reveal-offset', M.overviewRevealOffset + 'px');
-  root.style.setProperty('--how-scroll', M.accordionStep * 4);
-  root.style.setProperty('--fade', M.flowFade + 'ms');
-  G = { d };
   const clip = d ? innerWidth / 2 - 12 : 0, pw = W - clip, k = d ? .5 : .42;
   const scale = d ? Math.min(1, H / 880, pw / 720)
     : Math.min(mobile.matches ? .72 : .9, (pw - 34) / 472, (H - 40) / 470);
@@ -99,16 +81,14 @@ function measure() {
   cluster.style.transform = `translate(${clip + pw / 2}px,${H / 2}px) scale(${scale})`;
   Object.assign(stone.style, { left: clip + pw * k + 'px', top: H * .457 + 'px', width: pw * (1 - k) + 'px', height: H * .543 + 'px' });
   Object.assign(lime.style, { left: clip + pw * .87 + 'px', top: H * .87 + 'px', width: pw * .3 + 'px', height: H * .3 + 'px' });
-  // accordion: reserve the height of the tallest open item so nothing below jumps
   if (d) {
     const vh = innerHeight, tight = clamp((vh - 680) / 260);
     root.style.setProperty('--acc-pad', lerp(11, 24, tight) + 'px'); root.style.setProperty('--chk-pad', lerp(5, 16, tight) + 'px');
-    const heads = $$('.acc-head').reduce((a, b) => a + b.offsetHeight + 1, 0), body = Math.max(...$$('.acc .fold>div').map(e => e.scrollHeight));
-    const h = heads + body; root.style.setProperty('--acc-h', h + 'px');
-    $('.how-copy').style.paddingBottom = Math.max(0, innerHeight - nav - 40 - h) + 'px';
-    const intro = $('.how-copy .intro'); G.how = top(intro) + intro.offsetHeight + 64 - nav - 40;
-  } else $('.how-copy').style.paddingBottom = '';
-  $$('.blue').forEach(b => { if (b.offsetHeight) b.style.setProperty('--s', Math.min(1, (b.offsetHeight - 24) / 990, b.offsetWidth * (mobile.matches ? .84 : .9) / 420)); });
+  } else {
+    root.style.removeProperty('--acc-pad');
+    root.style.removeProperty('--chk-pad');
+  }
+  sizeFlows();
   $$('.tabs').forEach(moveThumb);
 }
 function setStep(i, s) { const li = introSteps[i]; li.className = s; $('time', li).textContent = s === 'done' ? li.dataset.t : s === 'run' ? 'Running' : ''; }
@@ -135,35 +115,20 @@ function playIntro() {
 }
 
 /* ---------- How it works ---------- */
-const accs = $$('.acc'), dFlows = $$('.how-visual .flow'); let accNow = -1, accLock = 0, accClosed = false, accAt = 0;
-function showAcc(i) {
-  if (i === accNow && !accClosed) return; accNow = i; accAt = performance.now(); accClosed = false; openOnly(accs, accs[i]);
-  dFlows.forEach((f, k) => k === i ? playFlow(f) : stopFlow(f));
-}
-function renderHow(y) {
-  if (!G.d) return;
-  const vis = $('.how-visual').getBoundingClientRect().top < innerHeight * .75;
-  if (!vis) { if (accNow !== 0) { showAcc(0); stopFlow(dFlows[0]); accNow = -1; accs[0].classList.add('open'); } return; }
-  const off = scrollY - G.how; let i = clamp(Math.floor(off / M.accordionStep), 0, 3);
-  if (accLock) { if (accLock - 1 === i) accLock = 0; else return; }
-  if (accNow >= 0 && i !== accNow) {
-    const past = i > accNow ? off - (accNow + 1) * M.accordionStep : accNow * M.accordionStep - off;
-    if (past < M.accordionBuffer) i = accNow;                                                   // not far enough past the edge yet
-    else if (performance.now() - accAt < M.accordionDwell) { frame.dirty = true; return; }      // too soon: check again next frame
-  }
-  if (accClosed && i === accNow) return;
-  showAcc(i);
+const accs = $$('.acc'), dFlows = $$('.how-visual .flow');
+function sizeFlows() {
+  $$('.how .flow:not([hidden])').forEach(flow => {
+    const blue = flow.parentElement;
+    if (!blue.offsetHeight) return;
+    blue.style.setProperty('--s', Math.min(1, (blue.offsetHeight - 24) / Math.max(990, flow.offsetHeight), blue.offsetWidth * (mobile.matches ? .84 : .9) / 420));
+  });
 }
 accs.forEach((it, i) => $('.acc-head', it).addEventListener('click', () => {
   const isOpen = it.classList.contains('open');
-  if (G.d) {
-    if (isOpen) { accClosed = true; openOnly(accs, null); return; }
-    accLock = i + 1; showAcc(i);
-    scrollTo({ top: G.how + (i + .5) * M.accordionStep, behavior: reduced.matches ? 'auto' : 'smooth' });
-    setTimeout(() => accLock = 0, 1500);
-  } else {
-    openOnly(accs, isOpen ? null : it); accs.forEach(a => stopFlow($('.flow', a)));
-    if (!isOpen) setTimeout(() => { measure(); playFlow($('.flow', it)); }, 350);
+  openOnly(accs, isOpen ? null : it);
+  if (!isOpen) {
+    dFlows.forEach((flow, j) => { flow.hidden = j !== i; });
+    sizeFlows();
   }
 }));
 
@@ -281,22 +246,12 @@ if (!reduced.matches && 'IntersectionObserver' in window) {
       observer.unobserve(entry.target);
     }
   });
-  $$('.stats .stat, .statement > *').forEach(el => {
+  $$('.stats .stat, .statement > *, .how-copy, .how-visual').forEach(el => {
     el.classList.add('overview-reveal', 'reveal-pending');
     reveal.observe(el);
   });
 }
 once(ucV[0], .3, playDeploy); once(out, .4, () => out.dataset.k || playTerm('vercel'));
-once(accs[0], .2, () => { if (!G.d) { measure(); playFlow($('.flow', accs[0])); } });
-
-/* ---------- Scroll loop ---------- */
-let pos = null, last = 0;
-function frame(t) {
-  const target = scrollY, dt = Math.min(64, t - last); last = t;
-  if (pos === null || M.smoothing <= 0 || reduced.matches) pos = target; else { pos += (target - pos) * (1 - Math.exp(-dt / M.smoothing)); if (Math.abs(target - pos) < .3) pos = target; }
-  if (pos !== frame.p || frame.dirty) { frame.p = pos; frame.dirty = false; renderHow(pos); }
-  requestAnimationFrame(frame);
-}
 if (reduced.matches) finishIntro();
 else {
   showLive(false);
@@ -309,8 +264,8 @@ else {
   introObserver.observe(panel);
 }
 reduced.addEventListener('change', () => { if (reduced.matches) finishIntro(); });
-const refresh = window.refreshMotion = () => { measure(); measure(); frame.dirty = true; };
-openOnly(accs, accs[0]); refresh(); requestAnimationFrame(frame);
+const refresh = window.refreshMotion = () => { measure(); measure(); };
+refresh();
 new ResizeObserver(refresh).observe(document.body); addEventListener('resize', refresh); document.fonts.ready.then(refresh);
 window.replayIntro = () => { scrollTo({ top: 0 }); setTimeout(playIntro, 50); };
 }

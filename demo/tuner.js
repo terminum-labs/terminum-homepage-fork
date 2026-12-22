@@ -1,12 +1,11 @@
 /* Review tool only: sliders for the values in motion.config.js. Remove tuner.js and tuner.css in production. */
 {
 const M = window.MOTION, D = window.MOTION_DEFAULTS, KEY = 'terminum-motion-v1';
-try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); for (const k in s) if (k in D && !(k === 'accordionStep' && s[k] === 400)) M[k] = s[k]; /* 400 was the previous default */ } catch {}
+try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); for (const k in s) if (k in D) M[k] = s[k]; } catch {}
 const groups = {
   'Hero timing (ms)': [['introStep', 'Deployment step', 100, 1500, 20], ['introCompleteHold', 'All checks green', 0, 1000, 20], ['introMorph', 'Resize to Live', 100, 1500, 20], ['introFade', 'Fade card content', 100, 1000, 20]],
-  'Acceleration': [['navEase', 'Nav link scroll'], ['smoothing', 'Scroll smoothing (ms)', 0, 400, 10]],
-  'Other scroll (px)': [['accordionStep', 'Per accordion item', 150, 1600, 50], ['accordionBuffer', 'Accordion buffer', 0, 400, 10]],
-  'Timing (ms)': [['wordHold', 'Headline word stays', 500, 6000, 100], ['wordMove', 'Headline word change', 100, 1500, 50], ['accordionDwell', 'Accordion minimum time', 0, 2000, 50], ['flowStep', 'Processing chip', 100, 1500, 20], ['flowStagger', 'Panel stagger', 0, 400, 10], ['flowFade', 'Fade in', 100, 1500, 50], ['overviewRevealDuration', 'Overview reveal', 100, 1000, 20], ['overviewRevealOffset', 'Overview rise (px)', 0, 40, 1], ['navScroll', 'Nav link scroll', 300, 3000, 100]]
+  'Acceleration': [['navEase', 'Nav link scroll']],
+  'Timing (ms)': [['wordHold', 'Headline word stays', 500, 6000, 100], ['wordMove', 'Headline word change', 100, 1500, 50], ['overviewRevealDuration', 'Section reveal', 100, 1000, 20], ['overviewRevealOffset', 'Section rise (px)', 0, 40, 1], ['navScroll', 'Nav link scroll', 300, 3000, 100]]
 };
 const btn = document.createElement('button'), box = document.createElement('aside');
 btn.className = 'tuner-btn'; btn.textContent = 'Tune motion'; btn.setAttribute('aria-expanded', 'false'); box.className = 'tuner'; box.hidden = true; box.setAttribute('aria-label', 'Motion settings');
