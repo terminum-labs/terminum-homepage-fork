@@ -11,8 +11,8 @@ window.MOTION_DEFAULTS = {
   wordHold: 2000,           // hero headline: time each rotating word stays (SaaS, App, Agent)
   wordMove: 600,            // time one word takes to replace the previous one
 
-  statementScroll: 1400,    // pinned word fill
-  statementEase: 'linear',
+  overviewRevealDuration: 480,
+  overviewRevealOffset: 12,
 
   accordionStep: 700,       // scroll per accordion item (desktop only)
   accordionBuffer: 100,     // extra scroll past the edge of an item before it changes, in either direction
@@ -20,8 +20,6 @@ window.MOTION_DEFAULTS = {
   flowStep: 420,            // time each processing chip spins before its check
   flowStagger: 90,          // delay between items fading in inside the panel
   flowFade: 450,            // duration of one fade in
-
-  countUp: 1400,            // stats count up
 
   navScroll: 1200,          // smooth scroll from a nav link to its section. Short distances take less time
   navEase: 'easeInOutCubic'

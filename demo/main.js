@@ -5,7 +5,6 @@ const root = document.documentElement;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const desktop = matchMedia('(min-width:1200px)'), mobile = matchMedia('(max-width:767px)');
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t;
-const seg = (y, from, len) => clamp((y - from) / Math.max(1, len));       // 0..1 progress of y inside [from, from+len]
 const EASE = window.EASE = {
   linear: t => t,
   easeInCubic: t => t ** 3,
@@ -86,7 +85,8 @@ let G = {};
 function measure() {
   const W = panel.offsetWidth, H = panel.offsetHeight, d = desktop.matches;
   const nav = $('.nav').offsetHeight, top = el => el.getBoundingClientRect().top + scrollY;
-  root.style.setProperty('--fill-scroll', M.statementScroll);
+  root.style.setProperty('--overview-reveal-duration', M.overviewRevealDuration + 'ms');
+  root.style.setProperty('--overview-reveal-offset', M.overviewRevealOffset + 'px');
   root.style.setProperty('--how-scroll', M.accordionStep * 4);
   root.style.setProperty('--fade', M.flowFade + 'ms');
   G = { d };
@@ -108,7 +108,6 @@ function measure() {
     $('.how-copy').style.paddingBottom = Math.max(0, innerHeight - nav - 40 - h) + 'px';
     const intro = $('.how-copy .intro'); G.how = top(intro) + intro.offsetHeight + 64 - nav - 40;
   } else $('.how-copy').style.paddingBottom = '';
-  G.fill = top($('.statement')) - nav;
   $$('.blue').forEach(b => { if (b.offsetHeight) b.style.setProperty('--s', Math.min(1, (b.offsetHeight - 24) / 990, b.offsetWidth * (mobile.matches ? .84 : .9) / 420)); });
   $$('.tabs').forEach(moveThumb);
 }
@@ -133,15 +132,6 @@ function playIntro() {
     if (i + 1 < introSteps.length) setStep(i + 1, 'run');
     else later(introSteps, finishIntro, M.introCompleteHold);
   }, M.introStep * (i + 1.4)));
-}
-
-/* ---------- Statement ---------- */
-const sTitle = $('.statement h2'), words = sTitle.textContent.trim().split(/\s+/);
-sTitle.innerHTML = `<span class="sr" style="color:inherit">${words.join(' ')}</span>` + words.map(w => `<span class="w" aria-hidden="true">${w}</span>`).join(' ');
-const wEls = $$('.w', sTitle);
-function renderStatement(y) {
-  const p = reduced.matches ? 1 : EASE[M.statementEase](seg(y, G.fill, M.statementScroll)) * words.length;
-  wEls.forEach((w, i) => { const f = reduced.matches ? 1 : clamp(p - i); if (w._f !== f) { w._f = f; w.style.setProperty('--f', f); w.style.textShadow = f === 1 ? 'var(--shadow-text)' : 'none'; } });
 }
 
 /* ---------- How it works ---------- */
@@ -283,7 +273,19 @@ document.addEventListener('click', e => {
   setTimeout(next, M.wordHold);
 }
 function once(el, th, fn) { const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); fn(el); } }, { threshold: th }); io.observe(el); }
-$$('.stat b').forEach((b, i) => { const n = +b.dataset.n; b.textContent = reduced.matches ? n + '%' : '0%'; once(b, .6, () => { const t0 = performance.now() + (desktop.matches ? i * 120 : 0); if (reduced.matches) return; (function f(t) { const p = clamp((t - t0) / M.countUp); b.textContent = Math.round(n * EASE.easeOutCubic(p)) + '%'; if (p < 1) requestAnimationFrame(f); })(t0); }); });
+if (!reduced.matches && 'IntersectionObserver' in window) {
+  const reveal = new IntersectionObserver((entries, observer) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.remove('reveal-pending');
+      observer.unobserve(entry.target);
+    }
+  });
+  $$('.stats .stat, .statement > *').forEach(el => {
+    el.classList.add('overview-reveal', 'reveal-pending');
+    reveal.observe(el);
+  });
+}
 once(ucV[0], .3, playDeploy); once(out, .4, () => out.dataset.k || playTerm('vercel'));
 once(accs[0], .2, () => { if (!G.d) { measure(); playFlow($('.flow', accs[0])); } });
 
@@ -292,7 +294,7 @@ let pos = null, last = 0;
 function frame(t) {
   const target = scrollY, dt = Math.min(64, t - last); last = t;
   if (pos === null || M.smoothing <= 0 || reduced.matches) pos = target; else { pos += (target - pos) * (1 - Math.exp(-dt / M.smoothing)); if (Math.abs(target - pos) < .3) pos = target; }
-  if (pos !== frame.p || frame.dirty) { frame.p = pos; frame.dirty = false; renderStatement(pos); renderHow(pos); }
+  if (pos !== frame.p || frame.dirty) { frame.p = pos; frame.dirty = false; renderHow(pos); }
   requestAnimationFrame(frame);
 }
 if (reduced.matches) finishIntro();
