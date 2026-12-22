@@ -98,6 +98,7 @@ function measure() {
   if (d) {
     G.x = W * .75; G.y1 = G.y2 = H / 2;
     G.s = Math.min(1, H / 880, W / 1440); G.sx = 1;
+    G.copyRight = pcopy.offsetLeft + pcopy.offsetWidth;
   } else {
     const text = pcopy.offsetTop + $('h2', pcopy).offsetHeight + punch.offsetHeight + 8, room = H - text;
     G.x = W / 2; G.y1 = H / 2; G.y2 = text + room / 2;
@@ -123,13 +124,15 @@ function renderHero(y) {
   const a0 = seg(y, M.heroHold1, M.heroMove1), b0 = seg(y, M.heroHold1 + M.heroMove1 + M.heroHold2, M.heroMove2);
   const a = ease(M.heroEase1, a0), op = (el, v) => el.style.opacity = clamp(v);
   if (y > 2) finishIntro();
-  cluster.style.transform = `translate(${lerp(G.W / 2, G.x, a)}px,${lerp(G.y1, G.y2, a)}px) scale(${G.s})`;
-  deploy.style.width = lerp(472, 434, a) + 'px'; deploy.style.height = lerp(356, 470, a) + 'px';
+  const x = lerp(G.W / 2, G.x, a), cardWidth = lerp(472, 434, a);
+  cluster.style.transform = `translate(${x}px,${lerp(G.y1, G.y2, a)}px) scale(${G.s})`;
+  deploy.style.width = cardWidth + 'px'; deploy.style.height = lerp(356, 470, a) + 'px';
   op(vSteps, 1 - a * 2.500); op(vSum, (a - .3) / .4);
   op(st[0], 1 - (a - .25) / .25); op(st[1], Math.min((a - .5) / .3, 1 - (b0 - .1) / .3)); op(st[2], (b0 - .3) / .3);
   op(icoOk, 1 - (b0 - .1) / .3); op(icoBad, (b0 - .3) / .3);
   stone.style.transform = `translate(${a * 105}%,${a * 30}%)`; lime.style.transform = `translate(${a * 60}%,${a * 110}%)`;
-  op(pcopy, G.d ? 1 : (a - .35) / .5); pcopy.style.visibility = a > .02 ? 'visible' : 'hidden';
+  const copyOpacity = G.d ? Math.min(a, seg(x - cardWidth * G.s / 2, G.copyRight, 24)) : clamp((a - .35) / .5);
+  op(pcopy, copyOpacity); pcopy.style.visibility = copyOpacity > 0 ? 'visible' : 'hidden';
   op(punch, (b0 - .45) / .4);
   issues.forEach((el, i) => {
     const t = seg(b0, i * M.cardStagger, 1 - (issues.length - 1) * M.cardStagger), c = ease(M.heroEase2, t), [x, yy] = POS[el.dataset.card];
