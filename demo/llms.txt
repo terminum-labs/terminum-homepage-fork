@@ -1,0 +1,28 @@
+# Terminum
+
+> Terminum hosts your app on Google Cloud, checks every deploy and scans for vulnerabilities. When something breaks, it proposes the fix and you approve it.
+
+Terminum manages your deployments and fixes vulnerabilities proactively, like a DevOps in your team. With you in the loop, always.
+
+Connect a GitHub repo, or drive it from the coding agent you already use over MCP.
+
+## Homepage
+
+- [Terminum](index.html): Build the product. Never worry about running it.
+- [Why Terminum](index.html#why): 45% of AI-generated code ships with a security flaw.
+- [Use Cases](index.html#use-cases): App, Agent, Website.
+- [How it works](index.html#how-it-works): You build it. We keep it running.
+- [Pricing](index.html#pricing): Ship today. Pick a plan that grows with you.
+- [FAQ](index.html#faq): Questions, answered.
+
+## Company and Blog
+
+- [Team](team.html): Meet Altan Tutar and Alexander Reichenbach, co-founders of Terminum.
+- [Blog](blog.html): Writing from Terminum.
+- [Founders are shipping apps that earn money, and leaving the security fixes for later](founders-shipping-apps-security-fixes.html): We checked 110 Next.js apps with verified revenue on TrustMRR. 78 of them (71%) are behind the latest critical security fix.
+- [Contact](contact.html): Get in touch with Terminum about early access, partnerships or a general enquiry.
+
+## Optional
+
+- [Privacy Policy](https://www.terminum.ai/privacy-policy): Privacy Policy for Terminum.
+- [Terms of Service](https://www.terminum.ai/terms): Terms of Service for Terminum.
