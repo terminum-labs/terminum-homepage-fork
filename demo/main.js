@@ -210,7 +210,16 @@ function toggleMenu(o) { menu.classList.toggle('open', o); menuBtn.setAttribute(
 document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleMenu(false); });
 menuBtn.addEventListener('click', () => toggleMenu(!menu.classList.contains('open'))); $$('a', menu).forEach(a => a.addEventListener('click', () => toggleMenu(false)));
 const themeBtn = $('.theme'), setTheme = t => { root.dataset.theme = t; themeBtn.setAttribute('aria-checked', t === 'dark'); };
-themeBtn.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark')); setTheme('light');
+function restoreTheme() {
+  try { setTheme(localStorage.getItem('terminum-theme') === 'dark' ? 'dark' : 'light'); } catch {}
+}
+restoreTheme();
+window.addEventListener('pageshow', e => { if (e.persisted) restoreTheme(); });
+themeBtn.addEventListener('click', () => {
+  const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  setTheme(theme);
+  try { localStorage.setItem('terminum-theme', theme); } catch {}
+});
 
 /* ---------- Smooth scroll for in-page links ---------- */
 let glide = 0;

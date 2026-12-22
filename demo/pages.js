@@ -16,11 +16,15 @@ function setTheme(theme) {
   root.dataset.theme = theme;
   themeBtn.setAttribute('aria-checked', theme === 'dark');
 }
-try { if (sessionStorage.getItem('terminum-page-theme') === 'dark') setTheme('dark'); } catch {}
+function restoreTheme() {
+  try { setTheme(localStorage.getItem('terminum-theme') === 'dark' ? 'dark' : 'light'); } catch {}
+}
+restoreTheme();
+window.addEventListener('pageshow', e => { if (e.persisted) restoreTheme(); });
 themeBtn.addEventListener('click', () => {
   const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
   setTheme(theme);
-  try { sessionStorage.setItem('terminum-page-theme', theme); } catch {}
+  try { localStorage.setItem('terminum-theme', theme); } catch {}
 });
 
 const toast = document.querySelector('.toast');
