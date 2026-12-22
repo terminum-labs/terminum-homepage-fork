@@ -88,25 +88,24 @@ const icoOk = $('.art .ok', deploy), icoBad = $('.art .bad', deploy), stone = $(
 const POS = { receipt: [320, 191], email: [284, -259], bill: [-318, 215], vulnerability: [-351, -175], seo: [-44, -309] };
 let G = {};
 function measure() {
-  const W = panel.offsetWidth, H = panel.offsetHeight, d = desktop.matches;
+  const y = scrollY, W = panel.offsetWidth, H = panel.offsetHeight, d = desktop.matches;
   const nav = $('.nav').offsetHeight, top = el => el.getBoundingClientRect().top + scrollY;
   root.style.setProperty('--hero-scroll', M.heroHold1 + M.heroMove1 + M.heroHold2 + M.heroMove2 + M.heroHold3);
   root.style.setProperty('--fill-scroll', M.statementScroll);
   root.style.setProperty('--how-scroll', M.accordionStep * 4);
   root.style.setProperty('--fade', M.flowFade + 'ms');
-  G = { d, W, H, start: copy.offsetHeight + top(hero) - nav };
+  G = { d, W, H, start: d ? 0 : copy.offsetHeight + top(hero) - nav };
   if (d) {
-    G.x = W * .75; G.y1 = G.y2 = H / 2;
-    G.s = Math.min(1, H / 880, W / 1440); G.sx = 1;
-    G.copyRight = pcopy.offsetLeft + pcopy.offsetWidth;
+    G.clip = innerWidth / 2 - 12; G.x = G.clip + (W - G.clip) / 2; G.y1 = G.y2 = H / 2;
+    G.s = Math.min(1, H / 880, (W - G.clip) / 720); G.sx = 1;
   } else {
     const text = pcopy.offsetTop + $('h2', pcopy).offsetHeight + punch.offsetHeight + 8, room = H - text;
-    G.x = W / 2; G.y1 = H / 2; G.y2 = text + room / 2;
+    G.clip = 0; G.x = W / 2; G.y1 = H / 2; G.y2 = text + room / 2;
     G.s = Math.min(mobile.matches ? .72 : .9, (W - 34) / 472, (room - 40) / 470); G.sx = mobile.matches ? .66 : 1;
   }
-  const k = d ? .5 : .42;
-  Object.assign(stone.style, { left: W * k + 'px', top: H * .457 + 'px', width: W * (1 - k) + 'px', height: H * .543 + 'px' });
-  Object.assign(lime.style, { left: W * .87 + 'px', top: H * .87 + 'px', width: W * .3 + 'px', height: H * .3 + 'px' });
+  const pw = W - G.clip, k = d ? .5 : .42;
+  Object.assign(stone.style, { left: G.clip + pw * k + 'px', top: H * .457 + 'px', width: pw * (1 - k) + 'px', height: H * .543 + 'px' });
+  Object.assign(lime.style, { left: G.clip + pw * .87 + 'px', top: H * .87 + 'px', width: pw * .3 + 'px', height: H * .3 + 'px' });
   // accordion: reserve the height of the tallest open item so nothing below jumps
   if (d) {
     const vh = innerHeight, tight = clamp((vh - 680) / 260);
@@ -123,16 +122,16 @@ function measure() {
 function renderHero(y) {
   const a0 = seg(y, M.heroHold1, M.heroMove1), b0 = seg(y, M.heroHold1 + M.heroMove1 + M.heroHold2, M.heroMove2);
   const a = ease(M.heroEase1, a0), op = (el, v) => el.style.opacity = clamp(v);
+  panel.style.setProperty('--clip-left', G.clip * (1 - a) + 'px');
   if (y > 2) finishIntro();
-  const x = lerp(G.W / 2, G.x, a), cardWidth = lerp(472, 434, a);
-  cluster.style.transform = `translate(${x}px,${lerp(G.y1, G.y2, a)}px) scale(${G.s})`;
-  deploy.style.width = cardWidth + 'px'; deploy.style.height = lerp(356, 470, a) + 'px';
+  // card: same centre, new size
+  cluster.style.transform = `translate(${G.x}px,${lerp(G.y1, G.y2, a)}px) scale(${G.s})`;
+  deploy.style.width = lerp(472, 434, a) + 'px'; deploy.style.height = lerp(356, 470, a) + 'px';
   op(vSteps, 1 - a * 2.500); op(vSum, (a - .3) / .4);
   op(st[0], 1 - (a - .25) / .25); op(st[1], Math.min((a - .5) / .3, 1 - (b0 - .1) / .3)); op(st[2], (b0 - .3) / .3);
   op(icoOk, 1 - (b0 - .1) / .3); op(icoBad, (b0 - .3) / .3);
   stone.style.transform = `translate(${a * 105}%,${a * 30}%)`; lime.style.transform = `translate(${a * 60}%,${a * 110}%)`;
-  const copyOpacity = G.d ? Math.min(a, seg(x - cardWidth * G.s / 2, G.copyRight, 24)) : clamp((a - .35) / .5);
-  op(pcopy, copyOpacity); pcopy.style.visibility = copyOpacity > 0 ? 'visible' : 'hidden';
+  op(pcopy, G.d ? 1 : (a - .35) / .5); pcopy.style.visibility = a > .02 ? 'visible' : 'hidden';
   op(punch, (b0 - .45) / .4);
   issues.forEach((el, i) => {
     const t = seg(b0, i * M.cardStagger, 1 - (issues.length - 1) * M.cardStagger), c = ease(M.heroEase2, t), [x, yy] = POS[el.dataset.card];
@@ -296,7 +295,7 @@ document.addEventListener('click', e => {
   };
   setTimeout(next, M.wordHold);
 }
-function once(el, th, fn) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting && e.intersectionRatio >= th)) { io.disconnect(); fn(el); } }, { threshold: th }); io.observe(el); }
+function once(el, th, fn) { const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); fn(el); } }, { threshold: th }); io.observe(el); }
 $$('.stat b').forEach((b, i) => { const n = +b.dataset.n; b.textContent = reduced.matches ? n + '%' : '0%'; once(b, .6, () => { const t0 = performance.now() + (desktop.matches ? i * 120 : 0); if (reduced.matches) return; (function f(t) { const p = clamp((t - t0) / M.countUp); b.textContent = Math.round(n * EASE.easeOutCubic(p)) + '%'; if (p < 1) requestAnimationFrame(f); })(t0); }); });
 once(ucV[0], .3, playDeploy); once(out, .4, () => out.dataset.k || playTerm('vercel'));
 once(accs[0], .2, () => { if (!G.d) { measure(); playFlow($('.flow', accs[0])); } });
@@ -311,7 +310,7 @@ function frame(t) {
 }
 introSteps.forEach((_, i) => setStep(i, i ? "wait" : "run"));
 const refresh = window.refreshMotion = () => { measure(); measure(); frame.dirty = true; };
-openOnly(accs, accs[0]); refresh(); once(panel, .45, playIntro); requestAnimationFrame(frame);
+openOnly(accs, accs[0]); refresh(); once(panel, desktop.matches ? 0 : .45, playIntro); requestAnimationFrame(frame);
 new ResizeObserver(refresh).observe(document.body); addEventListener('resize', refresh); document.fonts.ready.then(refresh);
-window.replayIntro = () => { scrollTo({ top: G.start }); setTimeout(playIntro, 50); };
+window.replayIntro = () => { scrollTo({ top: 0 }); setTimeout(playIntro, 50); };
 }

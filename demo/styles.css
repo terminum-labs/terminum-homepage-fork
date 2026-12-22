@@ -104,12 +104,14 @@ h2{font-size:var(--fs-h2)}
 }
 @media(max-width:767px){.nav{padding:0 12px 0 20px;gap:12px}.nav .logo{width:134px}.nav .login,.long{display:none}.short{display:inline}}
 
-/* ---------- Hero ---------- */
+/* ---------- Hero: pinned three-stage panel ----------
+   .hero is tall. .hero-copy and .hero-panel are sticky inside it (desktop); on tablet and mobile
+   only .hero-panel is sticky, so the copy scrolls away first and the panel pins under the nav. */
 .hero{position:relative;display:block}
 .hero::after{content:"";display:block;height:calc(var(--hero-scroll,2800)*1px + var(--stage-h))} /* + one stage: the next section slides over */
-.hero-copy{display:flex;flex-direction:column;gap:48px;padding:68px var(--gutter) 40px}
-.hero-copy h1{font-size:var(--fs-h2)}
-.hero-copy .intro{font-size:var(--fs-body-xl);max-width:72ch;margin-top:32px}
+.hero-copy{position:sticky;top:var(--nav-h);height:var(--stage-h);margin-bottom:calc(var(--stage-h)*-1);width:50%;display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding:68px 40px 8px var(--gutter)}
+.hero-copy h1{font-size:var(--fs-h1)}
+.hero-copy .intro{font-size:var(--fs-body-lg);max-width:72ch;margin-top:32px}
 .hero-copy .cta{display:flex;gap:8px;margin-top:32px}.hero-copy .cta .primary{width:116px}
 .hero-agent{margin-top:32px}
 .hero-agent .t20{margin-top:0}
@@ -123,7 +125,7 @@ h2{font-size:var(--fs-h2)}
 .startup ul{display:flex;flex-wrap:wrap;align-items:center;gap:16px 30px;min-height:43px}
 .startup img{filter:var(--logo-invert)}
 .hero-panel{position:sticky;top:var(--nav-h);height:var(--stage-h);padding:4px var(--panel-gutter) 8px;pointer-events:none}
-.panel-clip{position:relative;height:100%;border-radius:16px;overflow:hidden;background:var(--bg-brand-panel) url(assets/texture-blue.jpg) center/cover;pointer-events:auto}
+.panel-clip{position:relative;height:100%;border-radius:16px;overflow:hidden;clip-path:inset(0 0 0 var(--clip-left,0px) round 16px);background:var(--bg-brand-panel) url(assets/texture-blue.jpg) center/cover;will-change:clip-path;pointer-events:auto}
 .panel-copy{position:absolute;left:6.35%;top:50%;width:min(477px,34%);transform:translateY(-50%);color:var(--text-on-brand)}
 .panel-copy h2{font-size:clamp(50px,4.75vw,76px);text-shadow:none}
 .panel-copy .punch{position:absolute;top:100%;left:0;margin-top:12px;font:700 40px/1.08 var(--heading);letter-spacing:-.04em;color:var(--text-on-brand-accent);opacity:0;white-space:nowrap}
@@ -338,9 +340,17 @@ h2{font-size:var(--fs-h2)}
 .theme svg{position:relative;width:24px;height:24px;padding:3px}.theme .sun{color:var(--text-primary)}.theme .moon{color:var(--text-on-inverse)}
 [data-theme=dark] .theme .sun{color:#111114}[data-theme=dark] .theme .moon{color:#efefef}
 
+@media(min-width:1200px){
+  .hero-copy h1{font-size:min(var(--fs-h1),(50vw - var(--gutter) - 40px) / 12.35)}
+}
+@media(min-width:1200px) and (max-height:820px){
+  .hero-copy{padding-top:40px;gap:16px}
+  .hero-copy .intro,.hero-copy .cta,.hero-agent{margin-top:24px}
+}
+
 /* ---------- Tablet ---------- */
 @media(max-width:1199px){
-  .hero-copy{padding-top:64px}
+  .hero-copy{position:static;width:auto;height:auto;margin:0;padding:64px var(--gutter) 40px;gap:48px}
   .panel-copy{left:40px;right:40px;top:56px;width:auto;transform:none}
   .panel-copy h2{font-size:var(--fs-hero)}.panel-copy .punch{font-size:34px}
   .stats{gap:32px;padding:96px 52px}.stat{display:block}.stat p{margin-top:8px}
