@@ -169,18 +169,6 @@ function playDeploy(v) {
 tabs($('.uc-side .tabs'), i => { [ucV, ucC].forEach(g => g.forEach((e, k) => e.classList.toggle('off', k !== i))); playDeploy(ucV[i]); });
 $$('.uc-deploy li').forEach(l => l.insertAdjacentHTML('afterbegin', ICO)); introSteps.forEach(l => l.insertAdjacentHTML('afterbegin', ICO));
 
-const TERM = {
-  vercel: ['Found 2 projects, 14 env vars, 1 database', 'Copied data, verified 48,212 rows', 'Switched DNS at 22:40, zero downtime'],
-  railway: ['Found 3 services, 21 env vars, 1 Postgres', 'Copied data, verified 12,860 rows', 'Switched DNS at 23:15, zero downtime'],
-  cloudflare: ['Found 4 Workers, 9 env vars, 1 D1 database', 'Copied data, verified 31,507 rows', 'Switched DNS at 21:55, zero downtime']
-};
-const out = $('.term-out');
-function playTerm(k) {
-  out.dataset.k = k; clearTimers(out); out.innerHTML = [`<p class="c">$ terminum move --from ${k}</p>`, ...TERM[k].map(t => `<p>✓ ${t}</p>`), '<p class="d">Done. Your app lives here now. Good night.</p>'].join('');
-  $$('p', out).forEach((p, i) => later(out, () => p.classList.add('in'), 120 + i * 380));
-}
-tabs($('.term .tabs'), i => playTerm(Object.keys(TERM)[i]));
-
 /* ---------- Agent prompt ---------- */
 const MCP = 'https://app.terminum.ai/mcp', AGENTS = {
   Claude: `claude mcp add --scope user --transport http terminum ${MCP}`,
@@ -273,7 +261,7 @@ if (!reduced.matches && 'IntersectionObserver' in window) {
     reveal.observe(el);
   });
 }
-once(ucV[0], .3, playDeploy); once(out, .4, () => out.dataset.k || playTerm('vercel'));
+once(ucV[0], .3, playDeploy);
 if (reduced.matches) finishIntro();
 else {
   showLive(false);
