@@ -319,8 +319,7 @@ h2{font-size:var(--fs-h2)}
 .closing .act{display:flex;gap:12px}
 .mail{display:flex;border:1px solid var(--border-strong);border-radius:8px;background:var(--bg-control);font:400 16px/24px var(--heading);color:var(--text-secondary);height:40px}.mail span{padding:7px 16px;white-space:nowrap}.mail b{font-weight:600}
 .mail button{width:45px;display:grid;place-items:center;border-left:1px solid var(--border-strong)}
-.compmark{display:block;width:232px;margin:138px auto 105px}
-.wordmark{padding:0 20px;color:var(--text-primary)}[data-theme=dark] .wordmark{color:var(--text-ghost)}.wordmark svg{width:100%;height:auto;filter:drop-shadow(0 4px 20px rgb(0 0 0/.18))}
+.wordmark{padding:40px 20px 0;color:var(--text-primary)}[data-theme=dark] .wordmark{color:var(--text-ghost)}.wordmark svg{width:100%;height:auto;filter:drop-shadow(0 4px 20px rgb(0 0 0/.18))}
 .legal{display:flex;align-items:center;gap:20px;padding:40px 28px 20px;font:600 12px/1.37 var(--heading);color:var(--text-secondary)}.legal>span{flex:1}
 .theme{position:relative;display:flex;width:52px;height:28px;padding:2px;border-radius:48px;background:var(--bg-inverse)}
 .theme::before{content:"";position:absolute;left:2px;top:2px;width:24px;height:24px;border-radius:50%;background:var(--bg-surface);transition:transform .3s cubic-bezier(.65,0,.35,1)}
@@ -352,7 +351,6 @@ h2{font-size:var(--fs-h2)}
   .pricing{padding:112px 40px 64px}.plans{grid-template-columns:1fr 1fr;margin-top:48px}
   .faq{grid-template-columns:1fr;gap:48px;padding:64px 40px}.faq h2 br{display:none}
   .closing{flex-direction:column;align-items:flex-start}
-  .compmark{margin:80px auto}
 }
 /* ---------- Mobile ---------- */
 @media(max-width:767px){
@@ -371,7 +369,6 @@ h2{font-size:var(--fs-h2)}
   .pricing{padding:80px 12px 48px}.pricing h2 br{display:none}.plans{grid-template-columns:1fr}
   .faq{padding:64px var(--gutter);gap:32px}.qa button{font-size:18px}
   .closing{padding:40px var(--gutter)}.closing h2{font-size:28px}.closing .act{flex-direction:column;width:100%}.closing .btn{width:100%}.mail{justify-content:space-between}.mail span{font-size:15px;padding-inline:12px}
-  .compmark{width:150px;margin:72px auto 56px}
   .legal{flex-wrap:wrap;padding:24px var(--gutter)}.legal>span{flex:1 0 100%}.theme{order:9}
 }
 
