@@ -107,16 +107,21 @@ h2{font-size:var(--fs-h2)}
 /* ---------- Hero ---------- */
 @media(min-width:1200px){.hero{display:grid}.hero-copy,.hero-panel{grid-area:1/1}}
 .hero-copy{min-height:var(--stage-h);width:50%;display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding:68px 40px 8px var(--gutter)}
-.hero-copy h1{font-size:var(--fs-h1)}
-.hero-copy .intro{font-size:var(--fs-body-lg);max-width:72ch;margin-top:32px}
+.hero-copy h1{font-size:var(--fs-hero)}
+.hero-copy .intro{font-size:max(18px,var(--fs-body-xl));max-width:72ch;margin-top:32px}
 .hero-copy .cta{display:flex;gap:8px;margin-top:32px}.hero-copy .cta .primary{width:116px}
+.hero-copy .cta .btn{height:42px;font-size:14px}
 .hero-agent{margin-top:32px}
-.hero-agent .t20{margin-top:0}
+.hero-agent .t20{margin-top:0;margin-bottom:8px}
 .hero-agent>p{font:400 var(--fs-body-lg)/1.5 var(--heading)}
-.hero-agent .prompt{display:flex;width:min(100%,760px);margin-top:16px}
-.hero-agent .agent-pick,.hero-agent .copy{flex:none}
-.hero-agent .prompt code{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hero-agent .agent-list{transition:opacity .2s,transform .2s}
+.hero-agent .prompt{display:block;width:min(100%,760px);margin-top:20px}
+.hero-agent .agent-pick,.hero-agent .copy{width:100%;height:40px;padding:0 14px;border:0}
+.hero-agent .agent-pick{border-bottom:1px solid var(--border-strong)}
+.hero-agent .agent-pick .chev{margin-left:auto}
+.hero-agent .prompt code{display:block;padding:12px;font-size:13px}
+.hero-agent .copy{justify-content:flex-start;border-top:1px solid var(--border-strong)}
+.hero-agent .copy .t{display:inline}
+.hero-agent .agent-list{top:40px;width:min(100%,220px);transition:opacity .2s,transform .2s}
 .hero-agent .agent-list button[aria-pressed=true]{background:var(--bg-control)}
 .startup p{font:400 14px/1.5 var(--heading);margin-bottom:8px}
 .startup ul{display:flex;flex-wrap:wrap;align-items:center;gap:16px 30px;min-height:43px}
@@ -341,7 +346,7 @@ h2{font-size:var(--fs-h2)}
 [data-theme=dark] .theme .sun{color:#111114}[data-theme=dark] .theme .moon{color:#efefef}
 
 @media(min-width:1200px){
-  .hero-copy h1{font-size:min(var(--fs-h1),(50vw - var(--gutter) - 40px) / 12.35)}
+  .hero-copy h1{font-size:min(var(--fs-h2),(50vw - var(--gutter) - 40px) / 9.5)}
 }
 @media(min-width:1200px) and (max-height:820px){
   .hero-copy{padding-top:40px;gap:16px}
@@ -362,11 +367,6 @@ h2{font-size:var(--fs-h2)}
   .start-block{min-height:0;height:40px;width:170px;flex-direction:row;align-items:center;padding:0 14px}
   .prompt{display:block}.agent-pick{width:100%;border-right:0;border-bottom:1px solid var(--border-strong)}.agent-pick .chev{margin-left:auto}.prompt code{display:block;padding:14px 16px}
   .copy{width:100%;height:44px;border-left:0;border-top:1px solid var(--border-strong);justify-content:flex-start;padding:0 14px}.copy .t{display:inline}.agent-list{top:46px;width:100%}
-  .hero-agent .agent-pick{width:auto;border-right:1px solid var(--border-strong);border-bottom:0}
-  .hero-agent .agent-pick .chev{margin-left:16px}
-  .hero-agent .prompt code{padding:11px 12px}
-  .hero-agent .copy{width:49px;height:40px;border-left:1px solid var(--border-strong);border-top:0;justify-content:center;padding:0}
-  .hero-agent .agent-list{width:220px}
   .migration{padding:0 12px}.mig-top{grid-template-columns:1fr}.mig-copy{padding:64px 40px}.mig-photo{padding:80px 40px}
   .quote{padding:80px 40px}
   .pricing{padding:112px 40px 64px}.plans{grid-template-columns:1fr 1fr;margin-top:48px}
@@ -377,11 +377,7 @@ h2{font-size:var(--fs-h2)}
 /* ---------- Mobile ---------- */
 @media(max-width:767px){
   .hero-copy{padding:40px var(--gutter) 32px;gap:32px}.hero-copy .cta .btn{flex:1;height:48px;justify-content:center;padding:0 12px}
-  .hero-agent .prompt{flex-wrap:wrap}
-  .hero-agent .agent-pick{flex:1;border-right:0;height:44px}
-  .hero-agent .agent-pick .chev{margin-left:auto}
-  .hero-agent .copy{height:44px}
-  .hero-agent .prompt code{order:1;flex:0 0 100%;border-top:1px solid var(--border-strong);white-space:normal}
+  .hero-copy h1{font-size:min(var(--fs-hero),(100vw - 2 * var(--gutter)) / 9.1)}
   .startup ul{gap:16px 24px}
   .stats{grid-template-columns:1fr;gap:32px;padding:64px var(--gutter)}.stat{display:flex}.stat p{margin:0}
   .usecases{padding:0 8px}.uc-panel{padding:24px 16px;gap:32px}.uc-side .q{font-size:18px}.uc-copy .btn{width:100%;height:48px;justify-content:center}
