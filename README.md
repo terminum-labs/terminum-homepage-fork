@@ -32,9 +32,8 @@ Open http://localhost:8000.
 | `styles.css` | Tokens (shortened names, see `docs/COMPONENTS.md`), layout, light and dark themes |
 | `motion.config.js` | Every scroll distance, duration and easing |
 | `main.js` | Scroll animations and interactions |
-| `tuner.js`, `tuner.css` | The "Tune motion" review panel. Do not ship these. |
 | `assets/`, `fonts/` | Images, icons and self-hosted fonts (Manrope, Geist, DM Mono) |
 
-To change the motion, tune it with the "Tune motion" button in the demo, press "Copy values", and update `motion.config.js` and the tables in the spec.
+To change the motion, update `motion.config.js` and the tables in the spec.
 
 Some copy and numbers are placeholders. The spec lists what to confirm before launch.
