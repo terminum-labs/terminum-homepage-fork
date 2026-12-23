@@ -103,11 +103,11 @@ The hero stays pinned under the navigation bar for 2800px of scroll while the bl
 
 ### Rotating headline word
 
-- The last word of the headline rotates between “SaaS.”, “App.” and “Agent.”, then starts again. The full stop belongs to the word.
-- Each word stays for 2000ms, then its letters shuffle into the next word in 800ms without sliding or fading. A shuffling letter shows a random letter from `bcdghnpqsvxz` every 50ms, capitalized in the first position.
+- The word after “Deploy your” rotates between “app.”, “agent.” and “SaaS.”, then starts again. The full stop belongs to the word.
+- Each word stays for 2000ms, then its letters shuffle into the next word in 800ms without sliding or fading. A shuffling letter shows a random letter from `bcdghnpqsvxz` every 50ms, capitalized in the first position only when the next word begins with a capital.
 - Letter `c` starts at `c / longer length × 0.3` of the change and settles at `0.4 + 0.6 × c / new length`. Extra letters disappear 0.3 of the change after they start.
 - Stack hidden copies of the words in one grid cell and place the visible word on top, so the line always reserves the width of the longest word. Keep “your” and the rotating word on the same line.
-- Screen readers get one fixed sentence that ends with “SaaS, app or agent.” With reduced motion the word stays on “SaaS.”
+- Screen readers get the fixed headline “Deploy your app, SaaS or agent. Our agent keeps it running”. With reduced motion the word stays on “app.”
 - Do not start a shuffle while the tab is hidden.
 
 ### On load

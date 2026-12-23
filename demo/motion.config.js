@@ -6,7 +6,7 @@ window.MOTION_DEFAULTS = {
   introMorph: 640,          // resize to the Live card
   introFade: 240,           // fade each card view
 
-  wordHold: 2000,           // hero headline: time each rotating word stays (SaaS, App, Agent)
+  wordHold: 2000,           // hero headline: time each rotating word stays
   wordMove: 800,            // time the letters take to shuffle into the next word
   wordGlyph: 50,            // time each random letter shows during the shuffle
 

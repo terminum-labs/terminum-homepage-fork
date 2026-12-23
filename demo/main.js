@@ -314,7 +314,7 @@ document.addEventListener('click', e => {
         tick = k;
         noise = Array.from({ length: n }, (_, c) => {
           const glyph = glyphs[Math.floor(Math.random() * glyphs.length)];
-          return c === 0 ? glyph.toUpperCase() : glyph;
+          return c === 0 && to[0] === to[0].toUpperCase() ? glyph.toUpperCase() : glyph;
         });
       }
       let s = '';
