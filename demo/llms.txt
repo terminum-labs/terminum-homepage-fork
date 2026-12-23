@@ -9,7 +9,7 @@ Connect a GitHub repo, or drive it from the coding agent you already use over MC
 ## Homepage
 
 - [Terminum](index.html): Build the product. Never worry about running it.
-- [Why Terminum](index.html#why): 44% of AI coding tasks introduced a security flaw in tests.
+- [Why Terminum](index.html#why): 44% of AI-generated code ships with a security flaw.
 - [Use Cases](index.html#use-cases): App, Agent, Website.
 - [How it works](index.html#how-it-works): You build it. We keep it running.
 - [Pricing](index.html#pricing): Ship today. Pick a plan that grows with you.
