@@ -5,13 +5,20 @@ const submit = form.querySelector('button[type=submit]');
 const error = form.querySelector('[role=alert]');
 const handoff = document.querySelector('.contact-handoff');
 const draft = document.querySelector('.contact-draft');
+const message = form.querySelector('#contact-message');
+const messageLimit = 2000;
 let submitted = false;
 
 form.noValidate = true;
 function validate(field) {
-  const valid = field.validity.valid && field.value.trim() !== '';
+  const tooLong = field === message && [...field.value].length > messageLimit;
+  const valid = field.validity.valid && field.value.trim() !== '' && !tooLong;
+  const fieldError = document.getElementById(field.getAttribute('aria-describedby'));
+  if (field === message) {
+    fieldError.textContent = valid ? '' : tooLong ? 'Please use 2,000 characters or fewer.' : 'Write a short message.';
+  }
   field.setAttribute('aria-invalid', String(!valid));
-  document.getElementById(field.getAttribute('aria-describedby')).hidden = valid;
+  fieldError.hidden = valid;
   return valid;
 }
 fields.forEach(field => field.addEventListener('input', () => { if (submitted) validate(field); }));

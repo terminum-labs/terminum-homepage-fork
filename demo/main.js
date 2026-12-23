@@ -34,19 +34,19 @@ const sec = (t, body, em = '') => `<div class="sec"><p>${t}${em && `<em>${em}</e
 const kv = (k, v) => `<div class="kv"><small>${k}</small>${v}</div>`;
 const FLOWS = [
   { chips: [['< run tests >'], ['< issue found >', I.tri], ['< Patching >']], meta: '#128 · a1f9c2e', foot: ['<Next check scheduled>', I.clock], status: ['Vulnerability patched', 'g'],
-    body: `<div class="box g"><h4>acme-sign is safe again</h4>${kv('FOUND', 'body-parser 1.20.2 · high severity')}${kv('FIX', 'Upgraded to 1.20.3. All tests pass.')}${kv('IMPACT', 'Live with zero downtime. Rescan is clean.')}<div class="fbtns"><span>View the fix</span><span>Roll back</span></div></div>`
+    body: `<div class="box g"><p class="box-title">acme-sign is safe again</p>${kv('FOUND', 'body-parser 1.20.2 · high severity')}${kv('FIX', 'Upgraded to 1.20.3. All tests pass.')}${kv('IMPACT', 'Live with zero downtime. Rescan is clean.')}<div class="fbtns"><span>View the fix</span><span>Roll back</span></div></div>`
       + sec('Security findings', `<div class="list">${row('body-parser 1.20.2 → 1.20.3', 'checks/package.json · high', pill('FIXED', 'g'))}</div>`) },
   { chips: [['< git push >'], ['< build image >'], ['< go live >']], meta: 'acme-sign', foot: ['<Next backup 2:00 AM>', I.clock], status: ['Live on your domain', 'g'],
-    body: `<div class="box g"><h4>${I.globe}sign.acme.com${pill('LIVE', 'g')}</h4>${kv('CUSTOM DOMAIN', 'HTTPS is on. Certificate renews on its own.')}</div>`
+    body: `<div class="box g"><p class="box-title">${I.globe}sign.acme.com${pill('LIVE', 'g')}</p>${kv('CUSTOM DOMAIN', 'HTTPS is on. Certificate renews on its own.')}</div>`
       + sec('Database', `<div class="list">${row('acme-sign-db', 'Postgres · backed up 4h ago', pill('HEALTHY', 'g'), I.pg)}</div>`)
       + sec('Deployments', `<div class="list">${row('Patch body-parser to 1.20.3', '#128 · a1f9c2e · 12m ago', pill('LIVE', 'g'))}${row('Add signer reminders', '#127 · 7be04d1 · yesterday', pill('PREVIOUS'))}${row('Switch PDF renderer', '#126 · c93aa52 · never went live', pill('FAILED', 'r'))}${row('New signing page', '#125 · 04f1e8b · 4d ago', pill('PREVIOUS'))}</div>`) },
   { chips: [['< meter usage >'], ['< forecast bill >'], ['< within plan >']], meta: 'Dec 1 - Dec 31', status: ['No extra cost expected', 'g'],
     body: sec('Current plan', `<div class="list">${row('Pro', '$40 usage credit included', '<span class="price">$29.99 <em>/month</em></span>')}</div>`)
-      + `<div class="box"><h4>On track for December${pill('UNDER BUDGET', 'g')}</h4><div class="cols">${kv('USED SO FAR', '$21.40')}${kv('FORECAST', '$31.60')}${kv('INCLUDED', '$40.00')}</div>
+      + `<div class="box"><p class="box-title">On track for December${pill('UNDER BUDGET', 'g')}</p><div class="cols">${kv('USED SO FAR', '$21.40')}${kv('FORECAST', '$31.60')}${kv('INCLUDED', '$40.00')}</div>
 <svg class="chart" viewBox="0 0 352 150" width="100%" role="img" aria-label="Usage of $21.40 today, forecast $31.60, under the $40 included"><path d="M0 23h352" stroke="#a6a6b0" stroke-dasharray="3 3"/><text x="0" y="39">$40 included</text><path d="M4 128.5 27 123 49 119 72 114 95 108 117 103 140 100 163 93 186 88 208 81 220 78 231 73V130H4Z" fill="#0000fd" fill-opacity=".09"/><path d="M0 130h352" stroke="#b8b8bc"/><path pathLength="1" d="M4 128.5 27 123 49 119 72 114 95 108 117 103 140 100 163 93 186 88 208 81 220 78 231 73" fill="none" stroke="#0000fd" stroke-width="1.5"/><g><path d="M231 73 344 45.500" stroke="#0000fd" stroke-width="1.500" stroke-dasharray="4 3"/><circle cx="231" cy="73" r="5" fill="#0000fd" stroke="#fff" stroke-width="2"/><circle cx="344" cy="45" r="4" fill="#fff" stroke="#0000fd" stroke-width="2"/><text class="k" x="240" y="88">$21.40</text><text class="k" x="352" y="66" text-anchor="end">$31.60</text></g><text x="0" y="147">Dec 1</text><text class="k" x="231" y="147" text-anchor="middle">Today</text><text x="352" y="147" text-anchor="end">Dec 31</text></svg></div>`
       + sec('Cost controls', `<div class="list">${row('Daily agent cap', '$0.64 of $2.00 used today', pill('ON', 'g'))}${row('Extra usage', 'Optional. Only if you turn it on.', pill('OFF'))}</div>`) },
   { chips: [['< scan packages >'], ['< find secrets >'], ['< block bad IPs >', I.ban]], meta: 'Checked 5m ago', foot: ['<Built on Google Cloud>', I.gcp], status: ['All checks passed', 'b'],
-    body: `<div class="box b"><h4>Security</h4><ul class="ticks">${['No passwords or keys found in your code', 'No vulnerable dependencies', 'Encryption is quantum-safe', 'Builds correctly', 'Service is running'].map(t => `<li>${I.tick('#0000fd')}${t}</li>`).join('')}</ul></div>`
+    body: `<div class="box b"><p class="box-title">Security</p><ul class="ticks">${['No passwords or keys found in your code', 'No vulnerable dependencies', 'Encryption is quantum-safe', 'Builds correctly', 'Service is running'].map(t => `<li>${I.tick('#0000fd')}${t}</li>`).join('')}</ul></div>`
       + sec('Blocked IP addresses', `<div class="list">${row('203.0.113.42', 'DDoS attempt · 2m ago', pill('BLOCKED', 'r'), I.ban)}${row('198.51.100.7', 'Dark IP region · 9m ago', pill('BLOCKED', 'r'), I.ban)}${row('192.0.2.118', 'Login brute force · 21m ago', pill('BLOCKED', 'r'), I.ban)}</div>`, '1,284 today') }
 ];
 const flowHTML = (f, hidden = false) => `<div class="flow"${hidden ? ' hidden' : ''} aria-hidden="true"><span class="line l1"></span>
@@ -120,8 +120,9 @@ const accs = $$('.acc'), dFlows = $$('.how-visual .flow');
 let chipObserver;
 function revealChips(i) {
   chipObserver?.disconnect();
+  chipObserver = undefined;
   $$('.how .chips-pending, .how .chips-enter').forEach(flow => flow.classList.remove('chips-pending', 'chips-enter'));
-  if (reduced.matches || !('IntersectionObserver' in window)) return;
+  if (i === -1 || reduced.matches || !('IntersectionObserver' in window)) return;
   const flows = [dFlows[i], $('.acc-visual .flow', accs[i])];
   chipObserver = new IntersectionObserver((entries, observer) => {
     if (observer !== chipObserver) return;
@@ -144,13 +145,11 @@ function sizeFlows() {
   });
 }
 accs.forEach((it, i) => $('.acc-head', it).addEventListener('click', () => {
-  const isOpen = it.classList.contains('open');
-  openOnly(accs, isOpen ? null : it);
-  if (!isOpen) {
-    dFlows.forEach((flow, j) => { flow.hidden = j !== i; });
-    sizeFlows();
-    revealChips(i);
-  }
+  const index = it.classList.contains('open') ? -1 : i;
+  openOnly(accs, accs[index]);
+  dFlows.forEach((flow, j) => { flow.hidden = j !== index; });
+  sizeFlows();
+  revealChips(index);
 }));
 revealChips(0);
 
@@ -159,14 +158,28 @@ function moveThumb(t) { const b = $('[aria-selected=true]', t), th = $('.thumb',
 function tabs(el, onChange) {
   const bs = $$('button', el);
   const pick = (i, focus) => { bs.forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; }); if (focus) bs[i].focus({ preventScroll: true }); moveThumb(el); onChange(i); };
-  bs.forEach((b, i) => { b.addEventListener('click', () => pick(i)); b.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); pick((i + d + bs.length) % bs.length, true); } }); });
+  bs.forEach((b, i) => {
+    b.addEventListener('click', () => pick(i));
+    b.addEventListener('keydown', e => {
+      const next = { ArrowRight: (i + 1) % bs.length, ArrowLeft: (i + bs.length - 1) % bs.length, Home: 0, End: bs.length - 1 }[e.key];
+      if (next === undefined) return;
+      e.preventDefault();
+      pick(next, true);
+    });
+  });
 }
 const ucV = $$('.uc-visual'), ucC = $$('.uc-copy');
 function playDeploy(v) {
   clearTimers(v); const lis = $$('.uc-deploy li', v); lis.forEach(l => l.classList.remove('in', 'done'));
   lis.forEach((l, i) => { later(v, () => l.classList.add('in'), 250 + i * 450); later(v, () => l.classList.add('done'), 600 + i * 450); });
 }
-tabs($('.uc-side .tabs'), i => { [ucV, ucC].forEach(g => g.forEach((e, k) => e.classList.toggle('off', k !== i))); playDeploy(ucV[i]); });
+tabs($('.uc-side .tabs'), i => {
+  [ucV, ucC].forEach(group => group.forEach((el, j) => {
+    el.classList.toggle('off', j !== i);
+    el.inert = j !== i;
+  }));
+  playDeploy(ucV[i]);
+});
 $$('.uc-deploy li').forEach(l => l.insertAdjacentHTML('afterbegin', ICO)); introSteps.forEach(l => l.insertAdjacentHTML('afterbegin', ICO));
 
 /* ---------- Agent prompt ---------- */
@@ -177,12 +190,41 @@ const MCP = 'https://app.terminum.ai/mcp', AGENTS = {
   Devin: `devin mcp add --scope user terminum ${MCP}`
 };
 const toast = $('.toast');
-window.copyText = async (t, msg = 'Copied to clipboard') => { try { await navigator.clipboard.writeText(t); toast.textContent = msg; } catch { toast.textContent = 'Copy is blocked here. Select the text to copy it.'; } toast.classList.add('in'); clearTimers(toast); later(toast, () => toast.classList.remove('in'), 1800); };
+const copyText = async (t, msg = 'Copied to clipboard') => { try { await navigator.clipboard.writeText(t); toast.textContent = msg; } catch { toast.textContent = 'Copy is blocked here. Select the text to copy it.'; } toast.classList.add('in'); clearTimers(toast); later(toast, () => toast.classList.remove('in'), 1800); };
 $$('.prompt').forEach(prompt => {
   const pickBtn = $('.agent-pick', prompt), list = $('.agent-list', prompt), code = $('code', prompt);
-  const options = $$('button', list), selected = list.getAttribute('role') === 'listbox' ? 'aria-selected' : 'aria-pressed';
+  const options = $$('button', list), isListbox = list.getAttribute('role') === 'listbox';
+  const selected = isListbox ? 'aria-selected' : 'aria-pressed';
   const toggleList = open => { list.classList.toggle('open', open); pickBtn.setAttribute('aria-expanded', open); };
-  pickBtn.addEventListener('click', () => toggleList(!list.classList.contains('open')));
+  const openListbox = () => {
+    toggleList(true);
+    options.find(option => option.getAttribute(selected) === 'true').focus();
+  };
+  pickBtn.addEventListener('click', () => {
+    const open = list.classList.contains('open');
+    if (isListbox && !open) openListbox();
+    else {
+      toggleList(!open);
+      if (isListbox) pickBtn.focus();
+    }
+  });
+  if (isListbox) {
+    pickBtn.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+      e.preventDefault();
+      openListbox();
+    });
+    list.addEventListener('keydown', e => {
+      const i = options.indexOf(e.target);
+      const next = { ArrowDown: Math.min(i + 1, options.length - 1), ArrowUp: Math.max(i - 1, 0), Home: 0, End: options.length - 1 }[e.key];
+      if (next === undefined) return;
+      e.preventDefault();
+      options[next].focus();
+    });
+    prompt.addEventListener('focusout', e => {
+      if (e.relatedTarget && e.relatedTarget !== pickBtn && !list.contains(e.relatedTarget)) toggleList(false);
+    });
+  }
   options.forEach(button => button.addEventListener('click', () => {
     const name = button.dataset.agent;
     code.textContent = AGENTS[name];
@@ -193,7 +235,7 @@ $$('.prompt').forEach(prompt => {
     toggleList(false);
     pickBtn.focus();
   }));
-  document.addEventListener('click', e => { if (!pickBtn.contains(e.target)) toggleList(false); });
+  document.addEventListener('click', e => { if (!pickBtn.contains(e.target) && !list.contains(e.target)) toggleList(false); });
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape' || !list.classList.contains('open')) return;
     toggleList(false);
@@ -207,7 +249,9 @@ $('.mail button').addEventListener('click', () => copyText('hello@terminum.ai', 
 const qas = $$('.qa'); qas.forEach(q => $('button', q).addEventListener('click', () => openOnly(qas, q.classList.contains('open') ? null : q)));
 const menu = $('.menu'), menuBtn = $('.menu-btn');
 function toggleMenu(o) { menu.classList.toggle('open', o); menuBtn.setAttribute('aria-expanded', o); document.body.style.overflow = o ? 'hidden' : ''; }
-document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleMenu(false); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && menu.classList.contains('open')) { toggleMenu(false); menuBtn.focus(); }
+});
 menuBtn.addEventListener('click', () => toggleMenu(!menu.classList.contains('open'))); $$('a', menu).forEach(a => a.addEventListener('click', () => toggleMenu(false)));
 const themeBtn = $('.theme'), setTheme = t => { root.dataset.theme = t; themeBtn.setAttribute('aria-checked', t === 'dark'); };
 function restoreTheme() {
@@ -237,8 +281,9 @@ function glideTo(el, done) {
 }
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  if (a.classList.contains('skip-link')) return;
   e.preventDefault(); const id = a.getAttribute('href').slice(1), el = id && document.getElementById(id);
-  if (!el) return;                                                             // placeholder link
+  if (!el) return;
   glideTo(id === 'top' ? null : el, () => { try { history.replaceState(null, '', '#' + id); } catch {} el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: true }); });
 });
 
@@ -283,8 +328,7 @@ else {
   introObserver.observe(panel);
 }
 reduced.addEventListener('change', () => { if (reduced.matches) finishIntro(); });
-const refresh = window.refreshMotion = () => { measure(); measure(); };
+const refresh = () => { measure(); measure(); };
 refresh();
 new ResizeObserver(refresh).observe(document.body); addEventListener('resize', refresh); document.fonts.ready.then(refresh);
-window.replayIntro = () => { scrollTo({ top: 0 }); setTimeout(playIntro, 50); };
 }
