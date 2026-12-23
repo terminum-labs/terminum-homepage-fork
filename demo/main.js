@@ -33,18 +33,18 @@ const row = (b, s, end = '', ico = '') => `<div class="lrow">${ico}<div><b>${b}<
 const sec = (t, body, em = '') => `<div class="sec"><p>${t}${em && `<em>${em}</em>`}</p>${body}</div>`;
 const kv = (k, v) => `<div class="kv"><small>${k}</small>${v}</div>`;
 const FLOWS = [
-  { chips: [['< run tests >'], ['< issue found >', I.tri], ['< Patching >']], meta: '#128 · a1f9c2e', foot: ['<Next check scheduled>', I.clock], status: ['Vulnerability patched', 'g'],
-    body: `<div class="box g"><p class="box-title">acme-sign is safe again</p>${kv('FOUND', 'body-parser 1.20.2 · high severity')}${kv('FIX', 'Upgraded to 1.20.3. All tests pass.')}${kv('IMPACT', 'Live with zero downtime. Rescan is clean.')}<div class="fbtns"><span>View the fix</span><span>Roll back</span></div></div>`
-      + sec('Security findings', `<div class="list">${row('body-parser 1.20.2 → 1.20.3', 'checks/package.json · high', pill('FIXED', 'g'))}</div>`) },
+  { chips: [['< health check >'], ['< issue found >', I.tri], ['< open fix PR >']], meta: '#128 · a1f9c2e', foot: ['<Next check scheduled>', I.clock], status: ['Fix ready for approval', 'g'],
+    body: `<div class="box g"><p class="box-title">Security fix proposed</p>${kv('FOUND', 'body-parser 1.20.2 · high severity')}${kv('FIX', 'PR proposes upgrading to 1.20.3.')}${kv('DEPLOY', 'Current version is live and healthy.')}<div class="fbtns"><span>Review the PR</span></div></div>`
+      + sec('Security findings', `<div class="list">${row('body-parser 1.20.2 → 1.20.3', 'checks/package.json · high', pill('PR OPEN', 'g'))}</div>`) },
   { chips: [['< git push >'], ['< build image >'], ['< go live >']], meta: 'acme-sign', foot: ['<Next backup 2:00 AM>', I.clock], status: ['Live on your domain', 'g'],
     body: `<div class="box g"><p class="box-title">${I.globe}sign.acme.com${pill('LIVE', 'g')}</p>${kv('CUSTOM DOMAIN', 'HTTPS is on. Certificate renews on its own.')}</div>`
       + sec('Database', `<div class="list">${row('acme-sign-db', 'Postgres · backed up 4h ago', pill('HEALTHY', 'g'), I.pg)}</div>`)
-      + sec('Deployments', `<div class="list">${row('Patch body-parser to 1.20.3', '#128 · a1f9c2e · 12m ago', pill('LIVE', 'g'))}${row('Add signer reminders', '#127 · 7be04d1 · yesterday', pill('PREVIOUS'))}${row('Switch PDF renderer', '#126 · c93aa52 · never went live', pill('FAILED', 'r'))}${row('New signing page', '#125 · 04f1e8b · 4d ago', pill('PREVIOUS'))}</div>`) },
+      + sec('Recent activity', `<div class="list">${row('Fix PR: Update body-parser to 1.20.3', 'Awaiting your approval', pill('PR OPEN', 'g'))}${row('Add signer reminders', '#127 · 7be04d1 · yesterday', pill('PREVIOUS'))}${row('Switch PDF renderer', '#126 · c93aa52 · never went live', pill('FAILED', 'r'))}${row('New signing page', '#125 · 04f1e8b · 4d ago', pill('PREVIOUS'))}</div>`) },
   { chips: [['< meter usage >'], ['< forecast bill >'], ['< within plan >']], meta: 'Dec 1 - Dec 31', status: ['No extra cost expected', 'g'],
     body: sec('Current plan', `<div class="list">${row('Pro', '$40 usage credit included', '<span class="price">$29.99 <em>/month</em></span>')}</div>`)
       + `<div class="box"><p class="box-title">On track for December${pill('UNDER BUDGET', 'g')}</p><div class="cols">${kv('USED SO FAR', '$21.40')}${kv('FORECAST', '$31.60')}${kv('INCLUDED', '$40.00')}</div>
 <svg class="chart" viewBox="0 0 352 150" width="100%" role="img" aria-label="Usage of $21.40 today, forecast $31.60, under the $40 included"><path d="M0 23h352" stroke="#a6a6b0" stroke-dasharray="3 3"/><text x="0" y="39">$40 included</text><path d="M4 128.5 27 123 49 119 72 114 95 108 117 103 140 100 163 93 186 88 208 81 220 78 231 73V130H4Z" fill="#0000fd" fill-opacity=".09"/><path d="M0 130h352" stroke="#b8b8bc"/><path pathLength="1" d="M4 128.5 27 123 49 119 72 114 95 108 117 103 140 100 163 93 186 88 208 81 220 78 231 73" fill="none" stroke="#0000fd" stroke-width="1.5"/><g><path d="M231 73 344 45.500" stroke="#0000fd" stroke-width="1.500" stroke-dasharray="4 3"/><circle cx="231" cy="73" r="5" fill="#0000fd" stroke="#fff" stroke-width="2"/><circle cx="344" cy="45" r="4" fill="#fff" stroke="#0000fd" stroke-width="2"/><text class="k" x="240" y="88">$21.40</text><text class="k" x="352" y="66" text-anchor="end">$31.60</text></g><text x="0" y="147">Dec 1</text><text class="k" x="231" y="147" text-anchor="middle">Today</text><text x="352" y="147" text-anchor="end">Dec 31</text></svg></div>`
-      + sec('Cost controls', `<div class="list">${row('Daily agent cap', '$0.64 of $2.00 used today', pill('ON', 'g'))}${row('Extra usage', 'Optional. Only if you turn it on.', pill('OFF'))}</div>`) },
+      + sec('Cost controls', `<div class="list">${row('Daily agent limit', '$0.64 of $2.00 used today', pill('AUTOMATIC'))}${row('Extra usage', 'Optional. Only if you turn it on.', pill('OFF'))}</div>`) },
   { chips: [['< scan packages >'], ['< find secrets >'], ['< block bad IPs >', I.ban]], meta: 'Checked 5m ago', foot: ['<Built on Google Cloud>', I.gcp], status: ['All checks passed', 'b'],
     body: `<div class="box b"><p class="box-title">Security</p><ul class="ticks">${['No passwords or keys found in your code', 'No vulnerable dependencies', 'Encryption is quantum-safe', 'Builds correctly', 'Service is running'].map(t => `<li>${I.tick('#0000fd')}${t}</li>`).join('')}</ul></div>`
       + sec('Blocked IP addresses', `<div class="list">${row('203.0.113.42', 'DDoS attempt · 2m ago', pill('BLOCKED', 'r'), I.ban)}${row('198.51.100.7', 'Dark IP region · 9m ago', pill('BLOCKED', 'r'), I.ban)}${row('192.0.2.118', 'Login brute force · 21m ago', pill('BLOCKED', 'r'), I.ban)}</div>`, '1,284 today') }
@@ -185,14 +185,16 @@ $$('.uc-deploy li').forEach(l => l.insertAdjacentHTML('afterbegin', ICO)); intro
 /* ---------- Agent prompt ---------- */
 const MCP = 'https://app.terminum.ai/mcp', AGENTS = {
   Claude: `claude mcp add --scope user --transport http terminum ${MCP}`,
-  Codex: `codex mcp add terminum --url ${MCP}`,
-  Antigravity: `agy mcp add --type http terminum ${MCP}`,
-  Devin: `devin mcp add --scope user terminum ${MCP}`
+  Codex: `codex mcp add terminum --url ${MCP} && codex mcp login terminum`,
+  Antigravity: JSON.stringify({ mcpServers: { terminum: { serverUrl: MCP } } }),
+  Devin: `devin mcp add --scope user --transport http terminum ${MCP}`
 };
 const toast = $('.toast');
 const copyText = async (t, msg = 'Copied to clipboard') => { try { await navigator.clipboard.writeText(t); toast.textContent = msg; } catch { toast.textContent = 'Copy is blocked here. Select the text to copy it.'; } toast.classList.add('in'); clearTimers(toast); later(toast, () => toast.classList.remove('in'), 1800); };
 $$('.prompt').forEach(prompt => {
   const pickBtn = $('.agent-pick', prompt), list = $('.agent-list', prompt), code = $('code', prompt);
+  const instruction = $('.agent-instruction', prompt.parentElement);
+  const terminalInstruction = instruction.textContent;
   const options = $$('button', list), isListbox = list.getAttribute('role') === 'listbox';
   const selected = isListbox ? 'aria-selected' : 'aria-pressed';
   const toggleList = open => { list.classList.toggle('open', open); pickBtn.setAttribute('aria-expanded', open); };
@@ -228,6 +230,9 @@ $$('.prompt').forEach(prompt => {
   options.forEach(button => button.addEventListener('click', () => {
     const name = button.dataset.agent;
     code.textContent = AGENTS[name];
+    instruction.textContent = name === 'Antigravity'
+      ? 'Add this in Agent panel > ... > MCP Servers > Manage MCP Servers > View raw config'
+      : terminalInstruction;
     $('.name', pickBtn).textContent = 'Start with ' + name;
     pickBtn.dataset.agent = name;
     $('img', pickBtn).src = $('img', button).src;
