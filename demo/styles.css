@@ -429,6 +429,23 @@ footer.after{padding-bottom:var(--hosting-credit-clearance)}
 @media (max-width: 1199px) { .first { padding-bottom: 64px; } }
 @media (max-width: 767px) { .first { padding-bottom: 48px; } }
 
+.stats { margin-top: 92px; border-top: 1px solid var(--border-strong); }
+
+.nav::after { content: ""; position: absolute; inset: auto 0 0; height: 1px; background: var(--border-default); opacity: 0; transition: opacity .2s; pointer-events: none; }
+.nav.scrolled::after { opacity: 1; }
+
+.panel-clip { background: var(--bg-brand-panel); }
+.deco.sky, .blue {
+  background: url(assets/texture-grain.svg) 0 0 / 240px, url(assets/texture-blue-glow.webp) center / 100% 100%, var(--bg-brand-panel);
+  background-blend-mode: overlay, normal, normal;
+}
+.deco.sky { inset: -18% 0 -60px var(--clip-left, 0px); }
+@media (max-width: 767px) {
+  .hero-panel { height: 352px; }
+  .deco.sky { bottom: -300px; }
+}
+@media (prefers-reduced-motion: no-preference) { .panel-clip .deco { will-change: transform; } }
+
 /* ---------- Reduced motion ---------- */
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;transition-delay:0s!important}}
 

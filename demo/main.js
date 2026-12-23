@@ -67,6 +67,22 @@ function openOnly(items, target) { items.forEach(it => { const o = it === target
 const panel = $('.panel-clip'), cluster = $('.cluster'), deploy = $('.deploy'), introSteps = $$('.deploy .steps li');
 const deployingTag = $('.s1', deploy), liveTag = $('.s2', deploy), stepsView = $('.steps-view', deploy), summary = $('.summary', deploy);
 const stone = $('.deco.stone'), lime = $('.deco.lime');
+const layers = [[$('.deco.sky'), 'parallaxBlue'], [stone, 'parallaxRock'], [lime, 'parallaxLime']];
+let panelTop = 0, panelRest = 0, parallaxFrame = 0;
+function parallax() {
+  parallaxFrame = 0;
+  const y = Math.max(0, scrollY);
+  $('.nav').classList.toggle('scrolled', y > 0);
+  if (!reduced.matches && y > panelTop + panel.offsetHeight) return;
+  layers.forEach(([el, key]) => {
+    el.style.transform = reduced.matches ? '' : `translate3d(0,${((y - panelRest) * (1 - M[key] / 100)).toFixed(2)}px,0)`;
+  });
+}
+function scheduleParallax() {
+  if (!parallaxFrame) parallaxFrame = requestAnimationFrame(parallax);
+}
+addEventListener('scroll', scheduleParallax, { passive: true });
+reduced.addEventListener('change', scheduleParallax);
 function measure() {
   const W = panel.offsetWidth, H = panel.offsetHeight, d = desktop.matches;
   root.style.setProperty('--overview-reveal-duration', M.overviewRevealDuration + 'ms');
@@ -80,7 +96,7 @@ function measure() {
   panel.style.setProperty('--live-duration', M.introMorph + 'ms');
   panel.style.setProperty('--live-fade', M.introFade + 'ms');
   cluster.style.transform = `translate(${clip + pw / 2}px,${H / 2}px) scale(${scale})`;
-  Object.assign(stone.style, { left: clip + pw * k + 'px', top: H * .457 + 'px', width: pw * (1 - k) + 'px', height: H * .543 + 'px' });
+  Object.assign(stone.style, { left: clip + pw * k + 'px', top: H * .457 + 'px', width: pw * (1 - k) + 'px', height: H * .543 + (d ? 24 : 150) + 'px' });
   Object.assign(lime.style, { left: clip + pw * .87 + 'px', top: H * .87 + 'px', width: pw * .3 + 'px', height: H * .3 + 'px' });
   if (d) {
     const heads = $$('.acc-head').reduce((sum, el) => sum + el.offsetHeight + 1, 0);
@@ -89,6 +105,9 @@ function measure() {
   }
   sizeFlows();
   $$('.tabs').forEach(moveThumb);
+  panelTop = panel.getBoundingClientRect().top + scrollY;
+  panelRest = desktop.matches ? 0 : panelTop - $('.nav').offsetHeight;
+  parallax();
 }
 function setStep(i, s) { const li = introSteps[i]; li.className = s; $('time', li).textContent = s === 'done' ? li.dataset.t : s === 'run' ? 'Running' : ''; }
 function showLive(live) {
