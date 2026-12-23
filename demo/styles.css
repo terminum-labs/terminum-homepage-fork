@@ -311,7 +311,7 @@ h2{font-size:var(--fs-h2)}
 
 /* ---------- Pricing ---------- */
 .pricing{padding:128px var(--gutter) 120px;text-align:center}.pricing h2{margin-top:8px}
-.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:1200px;margin:80px auto 0;text-align:left}
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:1500px;margin:80px auto 0;text-align:left}
 .plan{display:flex;flex-direction:column;gap:20px;padding:28px;border:1px solid var(--border-default);border-radius:16px;background:var(--bg-surface);font:400 14px/1.5 var(--heading)}
 .plan.pro{color-scheme:light;--text-primary:#111114;--text-secondary:#5b5b66;--text-accent:#0000fd;--border-default:#d8d8d8;color:#111114;background:#fff url(assets/gradient-pro.jpg) center/cover;box-shadow:0 16px 32px rgb(0 0 0/.1)}
 .plan h3{font:600 18px/27px var(--heading);display:flex;gap:8px;align-items:center}.plan h3 .tag{background:#0000fd;color:#fff;font-size:12px;line-height:18px;padding:2px 8px;letter-spacing:.06em}
@@ -418,6 +418,15 @@ footer.after{padding-bottom:var(--hosting-credit-clearance)}
 @media (min-width: 1100px) and (max-width: 1400px) {
   .stat p, .integrations, .hero-agent > p { line-height: 1.4; }
 }
+
+.first { padding-bottom: 110px; }
+.how3 { border-bottom: 0; }
+@media (min-width: 1200px) {
+  .first { width: auto; padding-inline: calc(max(var(--gutter), (100% - 1500px) / 2) + 40px); }
+  .how3 { padding-bottom: 0; }
+}
+@media (max-width: 1199px) { .first { padding-bottom: 64px; } }
+@media (max-width: 767px) { .first { padding-bottom: 48px; } }
 
 /* ---------- Reduced motion ---------- */
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;transition-delay:0s!important}}
