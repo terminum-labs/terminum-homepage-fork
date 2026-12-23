@@ -11,7 +11,7 @@ let submitted = false;
 
 form.noValidate = true;
 function validate(field) {
-  const tooLong = field === message && field.value.length > messageLimit;
+  const tooLong = field === message && [...field.value].length > messageLimit;
   const valid = field.validity.valid && field.value.trim() !== '' && !tooLong;
   const fieldError = document.getElementById(field.getAttribute('aria-describedby'));
   if (field === message) {
