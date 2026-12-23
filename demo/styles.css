@@ -178,6 +178,13 @@ h2{font-size:var(--fs-h2)}
 .integrations{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:clamp(28px,3.4vw,56px);font-size:var(--fs-body-lg);color:var(--text-secondary)}
 .integrations>*{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .integrations img.i{height:auto;max-width:100%;filter:var(--icon-invert)}
+
+@media (min-width: 1200px) {
+  .stats, .statement { padding-inline: calc(max(var(--gutter), (100% - 1500px) / 2) + 40px); }
+  .stats { padding-top: clamp(112px, 9.375vw, 150px); }
+  .statement { padding-block: clamp(112px, 9.375vw, 150px); }
+  .integrations { margin-top: clamp(39px, 3.25vw, 52px); }
+}
 @media(prefers-reduced-motion:no-preference){
   .overview-reveal{transition:opacity var(--overview-reveal-duration) ease-out,transform var(--overview-reveal-duration) ease-out}
   .overview-reveal.reveal-pending{opacity:0;transform:translateY(var(--overview-reveal-offset))}
@@ -326,6 +333,8 @@ footer.after{padding-bottom:var(--hosting-credit-clearance)}
 .hosting-credit a:hover{background:var(--bg-surface-muted)}
 .hosting-credit a:focus-visible{border-radius:99px}
 .hosting-credit img{flex:none;width:22px;height:auto}
+.hosting-credit.offscreen{transform:translateX(calc(100% + max(var(--badge-inset),env(safe-area-inset-right)) + var(--badge-inset)))}
+@media(prefers-reduced-motion:no-preference){.hosting-credit{transition:transform var(--hosting-credit-move,0ms) ease-in-out}}
 @media(max-width:1199px){.menu.open ~ .hosting-credit{visibility:hidden}}
 .theme{position:relative;display:flex;width:52px;height:28px;padding:2px;border-radius:48px;background:var(--bg-inverse)}
 .theme::before{content:"";position:absolute;left:2px;top:2px;width:24px;height:24px;border-radius:50%;background:var(--bg-surface);transition:transform .3s cubic-bezier(.65,0,.35,1)}
@@ -380,3 +389,12 @@ footer.after{padding-bottom:var(--hosting-credit-clearance)}
 
 /* ---------- Reduced motion ---------- */
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;transition-delay:0s!important}}
+
+@media (min-width: 768px) and (max-height: 799.98px) {
+  .hero-copy h1 { font-size: 48px; }
+  .hero-copy h1 br:last-of-type { display: none; }
+}
+
+@media (min-width: 1200px) and (max-height: 799.98px) {
+  .hero-copy h1 { width: min(100% + 8px, 50vw - var(--gutter) - 40px); }
+}

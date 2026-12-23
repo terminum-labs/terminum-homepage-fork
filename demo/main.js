@@ -286,6 +286,20 @@ document.addEventListener('click', e => {
   glideTo(id === 'top' ? null : el, () => { try { history.replaceState(null, '', '#' + id); } catch {} el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: true }); });
 });
 
+/* ---------- Hosting credit ---------- */
+{
+  const credit = $('.hosting-credit');
+  credit.style.setProperty('--hosting-credit-move', M.hostingCreditMove + 'ms');
+  const syncCredit = () => {
+    const hidden = scrollY >= M.hostingCreditScroll;
+    credit.classList.toggle('offscreen', hidden);
+    credit.inert = hidden;
+  };
+  syncCredit();
+  addEventListener('scroll', syncCredit, { passive: true });
+  addEventListener('pageshow', syncCredit);
+}
+
 /* ---------- Rotating word in the hero headline ---------- */
 {
   const glyphs = 'bcdghnpqsvxz', out = $('.rotate b'), words = $$('.rotate span').map(w => w.textContent);
