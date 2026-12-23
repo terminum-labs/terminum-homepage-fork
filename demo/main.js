@@ -201,8 +201,12 @@ $$('.prompt').forEach(prompt => {
     options.find(option => option.getAttribute(selected) === 'true').focus();
   };
   pickBtn.addEventListener('click', () => {
-    if (isListbox && !list.classList.contains('open')) openListbox();
-    else toggleList(!list.classList.contains('open'));
+    const open = list.classList.contains('open');
+    if (isListbox && !open) openListbox();
+    else {
+      toggleList(!open);
+      if (isListbox) pickBtn.focus();
+    }
   });
   if (isListbox) {
     pickBtn.addEventListener('keydown', e => {
@@ -218,7 +222,7 @@ $$('.prompt').forEach(prompt => {
       options[next].focus();
     });
     prompt.addEventListener('focusout', e => {
-      if (e.relatedTarget !== pickBtn && !list.contains(e.relatedTarget)) toggleList(false);
+      if (e.relatedTarget && e.relatedTarget !== pickBtn && !list.contains(e.relatedTarget)) toggleList(false);
     });
   }
   options.forEach(button => button.addEventListener('click', () => {
