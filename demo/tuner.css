@@ -8,4 +8,4 @@
 .tuner select{background:#2c2c32;color:#efefef;border:1px solid #45454d;border-radius:6px;height:32px;padding:0 8px;font:500 13px Manrope,sans-serif}
 .tuner .bar{display:flex;gap:8px;margin-top:14px}.tuner .bar button{flex:1;height:40px;border-radius:8px;background:#2c2c32;font-weight:600}.tuner .bar button:first-child{background:#ccfc02;color:#111114}
 /* review only: keeps the footer links clear of the tuning button */
-.legal{margin-bottom:60px}
+.hosting-credit{margin-bottom:60px}
