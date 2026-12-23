@@ -81,3 +81,18 @@
   .contact-panel{padding-block:32px}
   .contact-card{padding:24px 20px}
 }
+
+/* team page: founder cards */
+.founders { gap: 100px; }
+.founder { gap: 4px; }
+.founder img { width: 200px; margin-bottom: 16px; filter: grayscale(1); }
+.founder h2 { font: 600 20px/1.12 var(--text); letter-spacing: -.02em; }
+.founder .role { font: 500 12px/1.5 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-accent); }
+.founder .bio, .founder .education { font-family: var(--heading); }
+.founder .education { margin-top: 8px; }
+.founder .education span { display: block; color: inherit; font-weight: 700; }
+.founder-social { gap: 12px; margin-top: 16px; }
+.founder-social a { position: relative; }
+.founder-social a::after { content: ""; position: absolute; inset: -6px; }
+@media (max-width: 1199px) { .founders { gap: 60px; } }
+@media (max-width: 767px) { .founders { gap: 80px; } .founder h2 { font-size: 18px; } }
