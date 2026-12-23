@@ -231,7 +231,7 @@ h2{font-size:var(--fs-h2)}
 .how-copy h2{margin-top:8px}.how-copy .intro{font-size:var(--fs-body-lg);max-width:523px;margin:20px 0 64px}
 .how-copy .intro b{color:var(--text-primary);font-weight:700}
 .acc{border-bottom:1px solid var(--border-strong)}.acc:last-child{border:0}
-.acc-head{display:flex;gap:24px;align-items:center;width:100%;text-align:left;padding:var(--acc-pad,24px) 0;font:600 20px/1.12 var(--text);letter-spacing:-.02em}
+.acc-head{display:flex;gap:24px;align-items:center;width:100%;text-align:left;padding:24px 0;font:600 20px/1.12 var(--text);letter-spacing:-.02em}
 .acc-head{transition:padding .5s cubic-bezier(.65,0,.35,1)}.open>.acc-head{padding-bottom:8px}
 .acc:first-child .acc-head{padding-top:0}
 .acc-head svg{width:32px;height:32px;flex:none}
@@ -240,7 +240,7 @@ h2{font-size:var(--fs-h2)}
 .fold>div{overflow:hidden}
 .acc-body{padding:0 0 24px 56px;letter-spacing:-.02em;color:var(--text-secondary)}
 .acc-body ul{margin-top:24px}
-.acc-body li{display:flex;gap:16px;align-items:center;border-top:1px solid var(--border-default);padding:var(--chk-pad,16px) 0}
+.acc-body li{display:flex;gap:16px;align-items:center;border-top:1px solid var(--border-default);padding:16px 0}
 .acc-body li b{display:block;font:600 18px/1.5 var(--text);color:var(--text-primary)}
 .acc-body .btn{margin-top:8px;letter-spacing:0}
 .acc-visual{display:none}
@@ -397,6 +397,26 @@ footer.after{padding-bottom:var(--hosting-credit-clearance)}
   .faq{padding:64px var(--gutter);gap:32px}.qa button{font-size:18px}
   .closing{padding:40px var(--gutter)}.closing h2{font-size:28px}.closing .act{flex-direction:column;width:100%}.closing .btn{width:100%}.mail{justify-content:space-between}.mail span{font-size:15px;padding-inline:12px}
   .legal{flex-wrap:wrap;padding:24px var(--gutter)}.legal>span{flex:1 0 100%}.legal>a{display:inline-flex;align-items:center;min-height:44px}.theme{order:9}
+}
+
+@media (min-width: 1200px) {
+  .how {
+    grid-template-columns: minmax(0, 711fr) minmax(0, 789fr);
+    padding: 142px max(28px, (100% - 1600px) / 2) 80px;
+  }
+  .how-copy { padding: 0 80px 0 0; }
+  .how-copy .intro { margin-bottom: 56px; }
+  .accordion { max-width: 550px; min-height: var(--acc-h, 0px); margin-bottom: 250px; }
+  .how-visual { position: sticky; top: var(--nav-h); }
+}
+.how-copy .intro { font-size: 16px; }
+
+/* 16px text: 140% line height */
+.how-copy .intro, .acc-body > p, .acc-body li > div, .uc-copy > p, .checks li, .how3 p, .agent > p,
+.qa .fold p, .closing p, .mail span, .deploy .head, .uc-deploy header, .box-title, .price { line-height: 1.4; }
+.mail span { align-self: center; padding-block: 0; }
+@media (min-width: 1100px) and (max-width: 1400px) {
+  .stat p, .integrations, .hero-agent > p { line-height: 1.4; }
 }
 
 /* ---------- Reduced motion ---------- */

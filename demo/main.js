@@ -83,11 +83,9 @@ function measure() {
   Object.assign(stone.style, { left: clip + pw * k + 'px', top: H * .457 + 'px', width: pw * (1 - k) + 'px', height: H * .543 + 'px' });
   Object.assign(lime.style, { left: clip + pw * .87 + 'px', top: H * .87 + 'px', width: pw * .3 + 'px', height: H * .3 + 'px' });
   if (d) {
-    const vh = innerHeight, tight = clamp((vh - 680) / 260);
-    root.style.setProperty('--acc-pad', lerp(11, 24, tight) + 'px'); root.style.setProperty('--chk-pad', lerp(5, 16, tight) + 'px');
-  } else {
-    root.style.removeProperty('--acc-pad');
-    root.style.removeProperty('--chk-pad');
+    const heads = $$('.acc-head').reduce((sum, el) => sum + el.offsetHeight + 1, 0);
+    const body = Math.max(...$$('.acc .fold > div').map(el => el.scrollHeight));
+    root.style.setProperty('--acc-h', heads + body + 'px');
   }
   sizeFlows();
   $$('.tabs').forEach(moveThumb);
