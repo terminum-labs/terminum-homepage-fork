@@ -254,7 +254,7 @@ h2{font-size:var(--fs-h2)}
 .flow[hidden]{display:none}
 .flow .line{width:1px;background:#fff;position:relative;transform-origin:top}.flow .line::after{content:"";position:absolute;left:-2px;bottom:-2px;width:5px;height:5px;border-radius:50%;background:#fff}
 .flow .l1{height:120px;margin-bottom:9px}.flow .l2{height:40px;margin:12px 0 11px}
-.how-visual .flow .l1{visibility:hidden}
+.how-visual .flow .l1{display:none}
 .chip{display:flex;align-items:center;justify-content:space-between;width:186px;height:35px;padding:0 8px;margin-bottom:6px;background:#fff;border:1px solid #d8d8d8;border-radius:10px;font:400 13px/17px var(--mono)}
 .chip.foot{width:auto;gap:12px;margin:0}
 .chip .ico{width:14px;height:14px}
