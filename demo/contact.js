@@ -5,14 +5,19 @@ const submit = form.querySelector('button[type=submit]');
 const error = form.querySelector('[role=alert]');
 const handoff = document.querySelector('.contact-handoff');
 const draft = document.querySelector('.contact-draft');
+const message = form.querySelector('#contact-message');
+const messageLengthError = form.querySelector('#contact-message-length-error');
+const messageLimit = 2000;
 let submitted = false;
 
 form.noValidate = true;
 function validate(field) {
   const valid = field.validity.valid && field.value.trim() !== '';
-  field.setAttribute('aria-invalid', String(!valid));
-  document.getElementById(field.getAttribute('aria-describedby')).hidden = valid;
-  return valid;
+  const tooLong = field === message && field.value.length > messageLimit;
+  field.setAttribute('aria-invalid', String(!valid || tooLong));
+  if (field === message) messageLengthError.hidden = !tooLong;
+  document.getElementById(field.getAttribute('aria-describedby').split(' ')[0]).hidden = valid || tooLong;
+  return valid && !tooLong;
 }
 fields.forEach(field => field.addEventListener('input', () => { if (submitted) validate(field); }));
 
