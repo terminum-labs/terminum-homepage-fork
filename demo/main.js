@@ -281,7 +281,6 @@ function glideTo(el, done) {
 }
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
-  if (a.classList.contains('skip-link')) return;
   e.preventDefault(); const id = a.getAttribute('href').slice(1), el = id && document.getElementById(id);
   if (!el) return;
   glideTo(id === 'top' ? null : el, () => { try { history.replaceState(null, '', '#' + id); } catch {} el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: true }); });
