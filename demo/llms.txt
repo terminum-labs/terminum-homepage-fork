@@ -2,7 +2,7 @@
 
 > Terminum hosts your app on Google Cloud, checks every deploy and scans for vulnerabilities. When something breaks, it proposes the fix and you approve it.
 
-Terminum manages your deployments and opens pull requests to fix vulnerabilities. You decide whether to merge them.
+Terminum manages your deployments and fixes vulnerabilities proactively, like a DevOps in your team. With you in the loop, always.
 
 Connect a GitHub repo, or drive it from the coding agent you already use over MCP.
 
