@@ -7,7 +7,8 @@ window.MOTION_DEFAULTS = {
   introFade: 240,           // fade each card view
 
   wordHold: 2000,           // hero headline: time each rotating word stays (SaaS, App, Agent)
-  wordMove: 600,            // time one word takes to replace the previous one
+  wordMove: 800,            // time the letters take to shuffle into the next word
+  wordGlyph: 50,            // time each random letter shows during the shuffle
 
   overviewRevealDuration: 480,
   overviewRevealOffset: 12,

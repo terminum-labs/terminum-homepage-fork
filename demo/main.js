@@ -286,20 +286,70 @@ document.addEventListener('click', e => {
   glideTo(id === 'top' ? null : el, () => { try { history.replaceState(null, '', '#' + id); } catch {} el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: true }); });
 });
 
-/* ---------- Play once when visible ---------- */
-/* Rotating word in the hero headline. Stays on the first word with reduced motion. */
+/* ---------- Rotating word in the hero headline ---------- */
 {
-  const box = $('.rotate'), ws = [...box.children]; let i = 0;
-  const next = () => {
-    if (!document.hidden && !reduced.matches) {
-      box.style.setProperty('--word-move', M.wordMove + 'ms'); box.classList.add('run');
-      const old = ws[i]; i = (i + 1) % ws.length;
-      ws.forEach(w => w.classList.remove('off')); old.classList.replace('on', 'off'); ws[i].classList.add('on');
-    }
-    setTimeout(next, M.wordHold + M.wordMove);
+  const glyphs = 'bcdghnpqsvxz', out = $('.rotate b'), words = $$('.rotate span').map(w => w.textContent);
+  let i = 0, hold = 0, frame = 0;
+  const stop = () => {
+    clearTimeout(hold); cancelAnimationFrame(frame);
+    hold = frame = 0;
   };
-  setTimeout(next, M.wordHold);
+  const schedule = () => {
+    if (!reduced.matches && !document.hidden && !hold && !frame) hold = setTimeout(next, M.wordHold);
+  };
+  const next = () => {
+    hold = 0;
+    if (document.hidden || reduced.matches) return;
+    const from = words[i];
+    i = (i + 1) % words.length;
+    const to = words[i], n = Math.max(from.length, to.length), t0 = performance.now();
+    let tick = -1, noise = [];
+    const draw = now => {
+      const t = now - t0, p = t / M.wordMove;
+      if (p >= 1) {
+        out.textContent = to; frame = 0; schedule(); return;
+      }
+      const k = Math.floor(t / M.wordGlyph);
+      if (k !== tick) {
+        tick = k;
+        noise = Array.from({ length: n }, (_, c) => {
+          const glyph = glyphs[Math.floor(Math.random() * glyphs.length)];
+          return c === 0 ? glyph.toUpperCase() : glyph;
+        });
+      }
+      let s = '';
+      for (let c = 0; c < n; c++) {
+        const start = c / n * .3, end = c < to.length ? .4 + .6 * c / to.length : start + .3;
+        s += p < start ? from[c] || '' : p < end ? noise[c] : to[c] || '';
+      }
+      if (out.textContent !== s) out.textContent = s;
+      frame = requestAnimationFrame(draw);
+    };
+    frame = requestAnimationFrame(draw);
+  };
+  const syncMotion = () => {
+    stop();
+    if (reduced.matches) i = 0;
+    out.textContent = words[i];
+    schedule();
+  };
+  document.addEventListener('visibilitychange', schedule);
+  reduced.addEventListener('change', syncMotion);
+  window.addEventListener('pagehide', () => {
+    stop();
+    document.removeEventListener('visibilitychange', schedule);
+    reduced.removeEventListener('change', syncMotion);
+  });
+  window.addEventListener('pageshow', e => {
+    if (!e.persisted) return;
+    document.addEventListener('visibilitychange', schedule);
+    reduced.addEventListener('change', syncMotion);
+    syncMotion();
+  });
+  schedule();
 }
+
+/* ---------- Play once when visible ---------- */
 function once(el, th, fn) { const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); fn(el); } }, { threshold: th }); io.observe(el); }
 if (!reduced.matches && 'IntersectionObserver' in window) {
   const reveal = new IntersectionObserver((entries, observer) => {

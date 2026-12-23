@@ -59,12 +59,9 @@ h2{font-size:var(--fs-h2)}
 .eyebrow{font:500 var(--fs-eyebrow)/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--text-accent)}
 .mark-line{position:relative;white-space:nowrap;isolation:isolate}
 .nowrap{white-space:nowrap}
-/* rotating word: all words share one grid cell, so the line is as wide as the longest and nothing reflows */
-.rotate{display:inline-grid}.rotate>span{grid-area:1/1;opacity:0;transform:translateY(.45em)}
-.rotate>.on{opacity:1;transform:none}.rotate>.off{transform:translateY(-.45em)}
-/* the old word leaves in the first half, the new one arrives in the second, so they never overlap */
-.rotate.run>.off{transition:opacity calc(var(--word-move)*.5) ease-in,transform calc(var(--word-move)*.5) ease-in}
-.rotate.run>.on{transition:opacity calc(var(--word-move)*.55) ease-out calc(var(--word-move)*.45),transform calc(var(--word-move)*.55) cubic-bezier(.2,.7,.2,1) calc(var(--word-move)*.45)}
+/* rotating word: the hidden words reserve space while the visible text shuffles */
+.rotate{display:inline-grid;position:relative}.rotate>span{grid-area:1/1;visibility:hidden}
+.rotate>b{position:absolute;left:0;top:0;font-weight:inherit}
 .mark-line::before{content:"";position:absolute;z-index:-1;left:-.05em;right:-.08em;bottom:.04em;height:.34em;border-radius:6px;background:var(--bg-highlight)}
 .btn{display:inline-flex;align-items:center;justify-content:space-between;gap:8px;height:40px;padding:0 14px;border-radius:8px;font:600 13px/1.37 var(--heading);white-space:nowrap;transition:transform .2s,filter .2s}
 .btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
