@@ -56,3 +56,34 @@ handoff.querySelector('button').addEventListener('click', () => {
   submit.focus();
 });
 }
+
+{
+const nav = document.querySelector('.nav');
+const panel = document.querySelector('.contact-panel');
+const desktop = matchMedia('(min-width: 1200px)');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const layers = [
+  ['.sky', 'parallaxBlue'], ['.stone', 'parallaxRock'], ['.lime', 'parallaxLime']
+].map(([selector, key]) => [panel.querySelector(selector), 1 - window.MOTION_DEFAULTS[key] / 100]);
+let frame = 0;
+function parallax() {
+  frame = 0;
+  const y = Math.max(0, scrollY);
+  nav.classList.toggle('scrolled', y > 0);
+  const bounds = panel.getBoundingClientRect();
+  if (!reduced.matches && (bounds.bottom < nav.offsetHeight || bounds.top > innerHeight)) return;
+  const offset = desktop.matches ? y : nav.offsetHeight - bounds.top;
+  layers.forEach(([layer, speed]) => {
+    layer.style.transform = reduced.matches ? '' : `translate3d(0,${(offset * speed).toFixed(2)}px,0)`;
+  });
+}
+function scheduleParallax() {
+  if (!frame) frame = requestAnimationFrame(parallax);
+}
+addEventListener('scroll', scheduleParallax, { passive: true });
+addEventListener('resize', scheduleParallax);
+addEventListener('pageshow', scheduleParallax);
+reduced.addEventListener('change', scheduleParallax);
+new ResizeObserver(scheduleParallax).observe(panel);
+parallax();
+}
