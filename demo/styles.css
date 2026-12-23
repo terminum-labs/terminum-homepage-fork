@@ -324,10 +324,14 @@ h2{font-size:var(--fs-h2)}
 .mail button{width:45px;display:grid;place-items:center;border-left:1px solid var(--border-strong)}
 .wordmark{padding:40px 20px 0;color:var(--text-primary)}[data-theme=dark] .wordmark{color:var(--text-ghost)}.wordmark svg{width:100%;height:auto;filter:drop-shadow(0 4px 20px rgb(0 0 0/.18))}
 .legal{display:flex;align-items:center;gap:20px;padding:40px 28px 20px;font:600 12px/1.37 var(--heading);color:var(--text-secondary)}.legal>span{flex:1}
-.hosting-credit{display:flex;justify-content:center;padding:0 var(--gutter) 20px;font:600 12px/1.37 var(--heading);color:var(--text-secondary)}
-.hosting-credit a{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--border-strong);border-radius:99px;background:var(--bg-control)}
+html:has(.hosting-credit){--hosting-credit-clearance:calc(80px + env(safe-area-inset-bottom, 0px));scroll-padding-bottom:var(--hosting-credit-clearance)}
+body:has(.hosting-credit){padding-bottom:var(--hosting-credit-clearance)}
+.hosting-credit{position:fixed;z-index:48;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));max-width:calc(100% - max(12px,env(safe-area-inset-left)) - max(12px,env(safe-area-inset-right)));font:600 12px/1.37 var(--heading);color:var(--text-secondary)}
+.hosting-credit a{display:flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--border-strong);border-radius:99px;background:var(--bg-control)}
 .hosting-credit a:hover{background:var(--bg-control-active);color:var(--text-primary)}
+.hosting-credit a:focus-visible{border-radius:99px}
 .hosting-credit img{flex:none}
+@media(max-width:1199px){.menu.open ~ .hosting-credit{visibility:hidden}}
 .theme{position:relative;display:flex;width:52px;height:28px;padding:2px;border-radius:48px;background:var(--bg-inverse)}
 .theme::before{content:"";position:absolute;left:2px;top:2px;width:24px;height:24px;border-radius:50%;background:var(--bg-surface);transition:transform .3s cubic-bezier(.65,0,.35,1)}
 [data-theme=dark] .theme::before{transform:translateX(24px)}
