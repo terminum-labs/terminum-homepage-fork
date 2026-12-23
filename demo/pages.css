@@ -42,9 +42,10 @@
 .contact-links a{display:inline-flex;align-items:center;gap:8px}
 .contact-links a:hover{text-decoration:underline}
 .contact-links button{display:grid;place-items:center;flex:none;width:32px;height:32px}
-.contact-panel{position:relative;display:grid;place-items:center;isolation:isolate;overflow:hidden;min-height:780px;padding:40px 12px;border-radius:16px;background:var(--bg-brand-panel) url(assets/texture-blue.jpg) center/cover}
+.contact-panel{position:relative;display:grid;place-items:center;isolation:isolate;overflow:hidden;min-height:780px;padding:40px 12px;border-radius:16px;background:var(--bg-brand-panel)}
 .contact-panel .deco{z-index:-1}
-.contact-panel .stone{right:0;bottom:0;width:50%;height:53%;border-top-left-radius:24px}
+.contact-panel .sky{inset:-41% 0 -40vh}
+.contact-panel .stone{top:47%;right:0;bottom:-20vh;width:50%;border-top-left-radius:24px}
 .contact-panel .lime{right:-24px;bottom:-24px;width:118px;height:118px;border-top-left-radius:40px}
 .contact-card{width:min(100%,520px);padding:32px;border:1px solid var(--border-default);border-radius:16px;background:var(--bg-surface);box-shadow:var(--shadow-card)}
 .contact-form,.contact-handoff{display:grid;gap:22px}
