@@ -175,6 +175,7 @@ h2{font-size:var(--fs-h2)}
 .stat{display:flex;align-items:center;gap:20px}
 .stat b{flex:none;font:500 var(--fs-stat)/1 var(--text);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
 .stat p{font:400 var(--fs-body-xl)/1.37 var(--heading);color:var(--text-secondary);max-width:320px}
+.stat .stat-source{display:inline-block;margin-top:4px;font:400 12px/1.5 var(--heading);color:var(--text-secondary);text-decoration:underline;text-underline-offset:2px}
 
 /* ---------- Statement ---------- */
 .statement{padding:clamp(64px,9vw,152px) var(--gutter) clamp(64px,9vw,152px)}
