@@ -213,6 +213,18 @@ h2{font-size:var(--fs-h2)}
 .checks li{display:flex;gap:16px;align-items:center;padding:8px 0;border-top:1px solid var(--border-default);color:var(--text-secondary)}
 .pix{width:24px;height:24px;flex:none;color:var(--text-accent)}
 
+@media (min-width: 1200px) {
+  .uc-panel {
+    max-width: 1600px;
+    margin-inline: auto;
+    padding: 50px 40px;
+    grid-template-columns: minmax(0, 900px) max(448px, min(600px, 100% - 800px));
+    justify-content: space-between;
+    gap: 0;
+  }
+  .uc-side { padding-left: 48px; }
+}
+
 /* ---------- How it works ---------- */
 .how{display:grid;grid-template-columns:1fr 1fr;padding:142px 12px 0 0}
 .how-copy{padding:0 130px 0 var(--gutter)}
