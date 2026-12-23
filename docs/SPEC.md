@@ -74,8 +74,8 @@ Scroll animations are a direct function of scroll position, so they run in both 
 | Hold on deployment failed | `heroHold3` | 900px |
 | Delay between blueprint cards | `cardStagger` | 0.06 of the 500px |
 | Deployment steps on load | `introStep` | 520ms each |
-| Headline word stays | `wordHold` | 2000ms |
-| Headline word change | `wordMove` | 600ms |
+| Headline word stays | `wordHold` | 3000ms |
+| Headline word shuffle | `wordMove`, `wordGlyph` | 800ms, a new random letter every 50ms |
 | Statement fill | `statementScroll` | 1400px, linear |
 | Accordion item | `accordionStep` | 700px each, plus a 100px buffer (accordionBuffer) and a 500ms minimum time (accordionDwell) |
 | Processing chip | `flowStep` | 420ms each |
@@ -103,10 +103,12 @@ The hero stays pinned under the navigation bar for 2800px of scroll while the bl
 
 ### Rotating headline word
 
-- The last word of the headline rotates between “SaaS.”, “App.” and “Agent.”, then starts again. The full stop belongs to the word.
-- Each word stays for 2000ms and the change takes 600ms. In the first 50% the old word moves up by 0.45em and fades out, ease-in. From 45% to 100% the new word fades in and rises from 0.45em below, `cubic-bezier(.2, .7, .2, 1)`. The two words never overlap.
-- Stack the words in one grid cell, so the line is always as wide as the longest word and nothing around it moves.
-- Screen readers get one fixed sentence that ends with “SaaS, app or agent.” With reduced motion the word stays on “SaaS.”
+- The word after “Deploy your” rotates between “app.”, “agent.” and “SaaS.”, then starts again. The full stop belongs to the word.
+- Each word stays for 3000ms, then its letters shuffle into the next word in 800ms without sliding or fading. A shuffling letter shows a random letter from `bcdghnpqsvxz` every 50ms, capitalized in the first position only when the next word begins with a capital.
+- Letter `c` starts at `c / longer length × 0.3` of the change and settles at `0.4 + 0.6 × c / new length`. Extra letters disappear 0.3 of the change after they start.
+- Stack hidden copies of the words in one grid cell and place the visible word on top, so the line always reserves the width of the longest word. Keep “your” and the rotating word on the same line.
+- Screen readers get the fixed headline “Deploy your app, SaaS or agent. Our agent keeps it running”. With reduced motion the word stays on “app.”
+- Do not start a shuffle while the tab is hidden.
 
 ### On load
 
