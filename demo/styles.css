@@ -231,7 +231,8 @@ h2{font-size:var(--fs-h2)}
 .how-copy h2{margin-top:8px}.how-copy .intro{font-size:var(--fs-body-lg);max-width:523px;margin:20px 0 64px}
 .how-copy .intro b{color:var(--text-primary);font-weight:700}
 .acc{border-bottom:1px solid var(--border-strong)}.acc:last-child{border:0}
-.acc-head{display:flex;gap:24px;align-items:center;width:100%;text-align:left;padding:24px 0;font:600 20px/1.12 var(--text);letter-spacing:-.02em}
+.acc-head{position:relative;display:flex;gap:24px;align-items:center;width:100%;text-align:left;padding:24px 24px 24px 0;font:600 20px/1.12 var(--text);letter-spacing:-.02em}
+.acc-head[aria-expanded=false]::after{content:"";position:absolute;inset-inline-end:0;width:24px;height:24px;color:var(--text-secondary);background:linear-gradient(currentColor,currentColor) center/12px 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 12px no-repeat}
 .acc-head{transition:padding .5s cubic-bezier(.65,0,.35,1)}.open>.acc-head{padding-bottom:8px}
 .acc:first-child .acc-head{padding-top:0}
 .acc-head svg{width:32px;height:32px;flex:none}
@@ -430,6 +431,7 @@ footer.after{padding-bottom:var(--hosting-credit-clearance)}
 @media (max-width: 767px) { .first { padding-bottom: 48px; } }
 
 .stats { margin-top: 92px; border-top: 1px solid var(--border-strong); }
+@media (min-width: 1200px) { .stats { margin-top: 80px; } }
 
 .nav::after { content: ""; position: absolute; inset: auto 0 0; height: 1px; background: var(--border-default); opacity: 0; transition: opacity .2s; pointer-events: none; }
 .nav.scrolled::after { opacity: 1; }
