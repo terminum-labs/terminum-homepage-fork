@@ -101,14 +101,14 @@ h2{font-size:var(--fs-h2)}
 
 /* ---------- Hero ---------- */
 @media(min-width:1200px){.hero{display:grid}.hero-copy,.hero-panel{grid-area:1/1}}
-.hero-copy{min-height:var(--stage-h);width:50%;display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding:68px 40px 8px var(--gutter)}
+.hero-copy{min-height:var(--stage-h);width:50%;max-width:650px;display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding:68px 40px 20px var(--gutter)}
 .hero-copy h1{font-size:var(--fs-hero)}
-.hero-copy .intro{font-size:max(18px,var(--fs-body-xl));max-width:72ch;margin-top:32px}
+.hero-copy .intro{max-width:72ch;margin-top:32px}
 .hero-copy .cta{display:flex;gap:8px;margin-top:32px}.hero-copy .cta .primary{width:116px}
 .hero-copy .cta .btn{height:42px;font-size:14px}
 .hero-agent{margin-top:32px}
 .hero-agent .t20{margin-top:0;margin-bottom:8px}
-.hero-agent>p{font:400 var(--fs-body-lg)/1.5 var(--heading)}
+.hero-copy .intro,.hero-agent>p{font:400 var(--fs-body-lg)/1.5 var(--heading)}
 .hero-agent .prompt{display:block;width:min(100%,760px);margin-top:20px}
 .hero-agent .agent-pick,.hero-agent .copy{width:100%;height:40px;padding:0 14px;border:0}
 .hero-agent .agent-pick{border-bottom:1px solid var(--border-strong)}
@@ -343,7 +343,7 @@ footer.after{padding-bottom:var(--hosting-credit-clearance)}
 
 /* ---------- Tablet ---------- */
 @media(max-width:1199px){
-  .hero-copy{width:auto;min-height:0;padding:64px var(--gutter) 40px;gap:48px}
+  .hero-copy{width:auto;min-height:0;padding:64px var(--gutter) 20px;gap:48px}
   .stat{display:block}.stat p{margin-top:8px}
   .usecases{padding:0 12px}.uc-panel{grid-template-columns:1fr;gap:48px;padding:40px}.uc-side{order:-1;gap:32px}
   .uc-visual{height:min(557px,76vw)}.uc-deploy{width:194px;right:9px}
@@ -360,7 +360,7 @@ footer.after{padding-bottom:var(--hosting-credit-clearance)}
 }
 /* ---------- Mobile ---------- */
 @media(max-width:767px){
-  .hero-copy{padding:40px var(--gutter) 32px;gap:32px}.hero-copy .cta .btn{flex:1;height:48px;justify-content:center;padding:0 12px}
+  .hero-copy{padding-top:40px;gap:32px}.hero-copy .cta .btn{flex:1;height:48px;justify-content:center;padding:0 12px}
   .hero-copy h1{font-size:min(var(--fs-hero),(100vw - 2 * var(--gutter)) / 9.1)}
   .startup ul{gap:16px 24px}
   .stats{grid-template-columns:1fr;gap:32px}.stat{display:flex}.stat p{margin:0}
