@@ -171,10 +171,10 @@ The card cluster scales down as one group when the panel is shorter than 880px o
 - A click on an item opens it and scrolls to that item’s position, so scroll and state always agree. A click on the open item closes it. Only one item is open at a time.
 - Items open and close by animating `grid-template-rows` from `0fr` to `1fr`, 500ms, `cubic-bezier(.65, 0, .35, 1)`.
 - The UI in the visual replays every time its item opens, in this order:
-  1. The top line draws.
-  2. Each processing chip spins for 420ms, then shows its result icon.
-  3. The panel fades in, followed by its content, staggered.
-  4. The bottom line draws and the last chip appears.
+  1. Each processing chip spins for 420ms, then shows its result icon.
+  2. The panel fades in, followed by its content, staggered.
+  3. The bottom line draws and the last chip appears.
+- On tablet and mobile each item’s visual is as tall as its UI, with 20px above and below.
 
 ### Everything else
 
