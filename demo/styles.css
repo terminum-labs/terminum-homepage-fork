@@ -357,6 +357,7 @@ footer.after{padding-bottom:var(--hosting-credit-clearance)}
 
 @media(min-width:1200px){
   .hero-copy h1{font-size:min(var(--fs-h2),(50vw - var(--gutter) - 40px) / 9.5)}
+  .hero-copy h1 .lead{white-space:nowrap}
 }
 @media(min-width:1200px) and (max-height:820px){
   .hero-copy{padding-top:40px;gap:16px}
